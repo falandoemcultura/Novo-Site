@@ -1,0 +1,20 @@
+:root {
+  --ink: #0e0e0e;
+  --ink-2: #3a3a3a;
+  --ink-3: #6b6b6b;
+  --paper: #ffffff;
+  --line: #e6e3da;
+  --yellow: #fce10e;
+  --yellow-deep: #e9c400;
+  --yellow-tint: #fff6d7;
+  --magenta: #ee1ee4;
+  --red: #e5180f;
+
+  --font: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-brush: 'Permanent Marker', 'Marker Felt', cursive;
+
+  --radius: 12px;
+  --shadow: 0 2px 6px rgba(14, 14, 14, .06), 0 8px 24px rgba(14, 14, 14, .07);
+  --shadow-hover: 0 4px 10px rgba(14, 14, 14, .08), 0 14px 32px rgba(14, 14, 14, .1);
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/styles.css">
+  <script src="_ds/falando-em-cultura-design-system-6f7dae06-e3af-490f-8253-8df71071a1e5/_ds_bundle.js"></script>
+  <style>
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--fc-paper);color:var(--fc-ink);font-family:var(--font-body);overflow-x:hidden}
+    *{box-sizing:border-box}
+    a{color:var(--fc-ink)} a:hover{color:var(--fc-magenta-deep)}
+    :focus-visible{outline:3px solid var(--fc-magenta);outline-offset:3px}
+    @keyframes fc-spin{to{transform:rotate(360deg)}}
+    @keyframes fc-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+    @media (prefers-reduced-motion:reduce){[data-marquee]{animation:none!important}}
+  </style>
+</helmet>
+
+<div style="min-height:100vh;background:var(--fc-paper);color:var(--fc-ink);font-family:var(--font-body)">
+
+  <div aria-hidden="true" style="background:var(--fc-ink);color:var(--fc-yellow);border-bottom:var(--stroke) solid var(--fc-ink);overflow:hidden">{{ ticker }}</div>
+  <header onMouseLeave="{{ closeAll }}" style="position:sticky;top:0;z-index:30;background:var(--fc-yellow)">
+    <div style="max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);height:76px;display:flex;align-items:center;gap:20px">
+      <div style="flex:1 1 0;min-width:0;display:flex;align-items:center">
+        <a href="#inicio" aria-label="Falando em Cultura — início" style="display:flex;align-items:center;flex:none;text-decoration:none">
+          <img src="assets/simbolo.png" alt="Falando em Cultura" style="height:56px;width:auto;display:block">
+        </a>
+      </div>
+      <sc-if value="{{ wide }}" hint-placeholder-val="{{ true }}">
+        <nav aria-label="Principal" style="display:flex;align-items:stretch;gap:2px;justify-content:center;flex:none;height:76px">
+          <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+            <div onMouseEnter="{{ n.enter }}" style="position:relative;display:flex">
+              <a href="{{ n.href }}" onClick="{{ n.click }}" aria-haspopup="{{ n.hasSub }}" aria-expanded="{{ n.open }}" style="display:flex;align-items:center;gap:5px;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;color:var(--fc-ink);padding:0 10px;border-bottom:3px solid {{ n.line }};margin-bottom:-2px" style-hover="color:var(--fc-magenta);border-bottom-color:var(--fc-magenta)">
+                <span>{{ n.label }}</span>
+                <sc-if value="{{ n.hasSub }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="font-size:10px;transform:{{ n.caret }};transition:transform var(--dur-fast) var(--ease-out)">▼</span></sc-if>
+              </a>
+              <sc-if value="{{ n.open }}" hint-placeholder-val="{{ false }}">
+                <div role="menu" style="position:absolute;top:100%;left:{{ n.left }};right:{{ n.right }};margin-top:2px;min-width:280px;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);padding:8px;display:grid;gap:2px">
+                  <sc-for list="{{ n.sub }}" as="s" hint-placeholder-count="3">
+                    <a role="menuitem" href="{{ s.href }}" onClick="{{ s.click }}" style="display:grid;gap:2px;padding:10px 14px;border-radius:var(--radius-sm);text-decoration:none;color:var(--fc-ink)" style-hover="background:var(--fc-yellow-tint)">
+                      <span style="font-size:15px;font-weight:600">{{ s.label }}</span>
+                      <sc-if value="{{ s.hasNote }}" hint-placeholder-val="{{ false }}"><span style="font-size:13px;color:var(--fc-ink-2)">{{ s.note }}</span></sc-if>
+                    </a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </nav>
+      </sc-if>
+      <div style="flex:1 1 0;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:10px">
+        <a href="https://www.instagram.com/falandoemcultura/" target="_blank" rel="noopener" aria-label="Instagram @falandoemcultura" style="width:44px;height:44px;flex:none;border-radius:50%;border:var(--stroke-thin) solid var(--fc-ink);background:var(--fc-paper);color:var(--fc-ink);display:grid;place-items:center;text-decoration:none" style-hover="background:var(--fc-magenta);color:#fff">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        </a>
+        <sc-if value="{{ narrowNav }}" hint-placeholder-val="{{ false }}">
+          <button aria-label="{{ menuLabel }}" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}" style="width:44px;height:44px;border-radius:50%;border:var(--stroke-thin) solid var(--fc-ink);background:{{ menuBtnBg }};cursor:pointer;display:grid;place-items:center;padding:0">
+            <span style="font-family:var(--font-comic);font-size:20px;line-height:1">{{ menuIcon }}</span>
+          </button>
+        </sc-if>
+      </div>
+    </div>
+    
+    <sc-if value="{{ menuVisible }}" hint-placeholder-val="{{ false }}">
+      <nav aria-label="Menu" style="border-top:var(--stroke-thin) solid var(--fc-ink);background:var(--fc-yellow);padding:4px clamp(20px,4vw,48px) 24px;display:grid;max-height:calc(100vh - 76px);overflow:auto">
+        <sc-for list="{{ nav }}" as="n" hint-placeholder-count="7">
+          <div style="border-bottom:1px solid var(--fc-line-soft)">
+            <sc-if value="{{ n.hasSub }}" hint-placeholder-val="{{ true }}">
+              <button aria-expanded="{{ n.mOpen }}" onClick="{{ n.mToggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;padding:16px 0;cursor:pointer;color:var(--fc-ink);font-family:var(--font-comic);font-size:24px;letter-spacing:var(--ls-comic);text-align:left">
+                <span>{{ n.upper }}</span><span aria-hidden="true" style="font-size:14px;transform:{{ n.mCaret }};transition:transform var(--dur-fast) var(--ease-out)">▼</span>
+              </button>
+              <sc-if value="{{ n.mOpen }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;padding:0 0 14px 2px">
+                  <sc-for list="{{ n.sub }}" as="s" hint-placeholder-count="3">
+                    <a href="{{ s.href }}" onClick="{{ s.click }}" style="font-size:16px;font-weight:500;text-decoration:none;padding:10px 0;color:var(--fc-ink)">{{ s.label }}</a>
+                  </sc-for>
+                </div>
+              </sc-if>
+            </sc-if>
+            <sc-if value="{{ n.noSub }}" hint-placeholder-val="{{ false }}">
+              <a href="{{ n.href }}" onClick="{{ closeMenu }}" style="display:block;font-family:var(--font-comic);font-size:24px;letter-spacing:var(--ls-comic);text-decoration:none;padding:16px 0;color:var(--fc-ink)" style-hover="color:var(--fc-magenta)">{{ n.upper }}</a>
+            </sc-if>
+          </div>
+        </sc-for>
+      </nav>
+    </sc-if>
+  </header>
+
+  <section id="inicio" data-screen-label="Banner" aria-label="Destaques" style="position:relative;background:var(--fc-yellow)">
+    <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 10 }}" fade="radial" style="position:absolute;left:-6%;top:6%;width:36%;height:60%;opacity:.35;pointer-events:none" hint-size="36%,60%"></x-import>
+    <div style="position:relative;max-width:1100px;margin:0 auto;padding:{{ heroPad }};display:grid;justify-items:center;gap:{{ heroGap }};text-align:center">
+      <div style="position:relative;display:grid;justify-items:center;width:100%">
+        <div aria-hidden="true" style="position:absolute;left:{{ starLeft }};top:{{ starTop }};width:{{ starSize }};height:{{ starSize }};transform:rotate(-12deg);pointer-events:none">
+          <div style="position:absolute;inset:0;background:var(--fc-ink);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)"></div>
+          <div style="position:absolute;inset:9%;background:var(--fc-magenta);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)"></div>
+        </div>
+        <div style="position:absolute;right:{{ tag1Right }};top:-4px;transform:rotate(8deg);z-index:2">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="magenta" hint-size="auto,28px">REVIEWS COM NOTA</x-import>
+        </div>
+        <h1 style="position:relative;margin:0;font-family:var(--font-comic);font-weight:400;font-size:{{ h1Size }};line-height:.9;letter-spacing:.01em;color:var(--fc-ink);text-wrap:balance;max-width:11ch">Cultura é pra todo mundo</h1>
+        <div style="position:absolute;left:{{ tag2Left }};top:52%;transform:rotate(-9deg);z-index:2">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="paper" hint-size="auto,28px">RIO GRANDE DO SUL</x-import>
+        </div>
+        <div style="position:absolute;left:{{ tag3Left }};top:{{ tag3Top }};transform:rotate(-8deg);z-index:2;background:var(--fc-magenta);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-sm);padding:6px 16px;font-family:var(--font-comic);font-size:{{ tag3Size }};letter-spacing:var(--ls-label);line-height:1.1;white-space:nowrap">AGENDA TODA SEMANA</div>
+        <sc-if value="{{ notMob }}" hint-placeholder-val="{{ true }}">
+          <div style="position:absolute;right:{{ badgeRight }};top:{{ badgeTop }};width:132px;height:132px;z-index:2">
+            <div style="position:absolute;inset:0;border-radius:50%;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink)"></div>
+            {{ badgeRing }}
+            <a href="#coberturas" aria-label="Ver coberturas" style="position:absolute;inset:0;display:grid;place-items:center;text-decoration:none">
+              <span style="width:52px;height:52px;border-radius:50%;background:var(--fc-ink);color:var(--fc-yellow);display:grid;place-items:center;font-family:var(--font-comic);font-size:26px" style-hover="background:var(--fc-magenta);color:var(--fc-ink)">↓</span>
+            </a>
+          </div>
+        </sc-if>
+      </div>
+      <p style="margin:0;font-size:{{ heroLead }};line-height:1.5;max-width:560px;text-wrap:pretty">Reviews, agenda e notícias da cena cultural gaúcha, com o papo de quem estava lá na plateia.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center">
+        <a href="#coberturas" style="text-decoration:none">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="ink" hint-size="180px,46px">LER AS REVIEWS →</x-import>
+        </a>
+        <a href="#agenda" style="text-decoration:none">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="secondary" hint-size="150px,46px">VER A AGENDA</x-import>
+        </a>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div aria-hidden="true" style="position:absolute;left:0;right:0;bottom:0;height:46%;background:var(--fc-ink)"></div>
+      <div style="position:relative;max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,48px) {{ collageBottom }};display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:{{ collageGap }};align-items:start">
+        <sc-for list="{{ heroPhotos }}" as="p" hint-placeholder-count="4">
+          <a href="#coberturas" onClick="{{ p.open }}" aria-label="{{ p.title }}" style="position:relative;display:block;margin-top:{{ p.dy }};transform:rotate({{ p.rot }});text-decoration:none;color:var(--fc-ink)" style-hover="transform:rotate(0deg)">
+            <div style="aspect-ratio:3 / 4;border:{{ photoStroke }} solid var(--fc-ink);border-radius:var(--radius-md);overflow:hidden;background:var(--fc-magenta-tint)">
+              <img src="{{ p.img }}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">
+            </div>
+            <sc-if value="{{ notMob }}" hint-placeholder-val="{{ true }}">
+              <div style="position:absolute;left:12px;bottom:12px;right:12px;display:flex">
+                <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="{{ p.tone }}" hint-size="auto,28px">{{ p.cat }}</x-import>
+              </div>
+            </sc-if>
+          </a>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="position:absolute;right:{{ star2Right }};top:-30px;width:{{ star2Size }};height:{{ star2Size }};transform:rotate(14deg);pointer-events:none">
+        <div style="position:absolute;inset:0;background:var(--fc-ink);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)"></div>
+        <div style="position:absolute;inset:9%;background:var(--fc-yellow);clip-path:polygon(50% 0,60% 38%,100% 50%,60% 62%,50% 100%,40% 62%,0 50%,40% 38%)"></div>
+      </div>
+    </div>
+    <div style="background:var(--fc-ink);color:var(--fc-paper)">
+      <div style="max-width:1240px;margin:0 auto;padding:{{ aboutPad }};display:grid;gap:28px;justify-items:start">
+        <div style="transform:rotate(-6deg)">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="yellow" hint-size="auto,28px">SOBRE A GENTE</x-import>
+        </div>
+        <p style="margin:0;font-family:var(--font-comic);font-weight:400;font-size:{{ aboutSize }};line-height:.95;letter-spacing:.01em;max-width:16ch;text-wrap:balance">A gente acredita que <span style="color:var(--fc-yellow)">cultura boa</span> é cultura <span style="color:var(--fc-magenta)">comentada</span>.</p>
+        <a href="#sobre" style="text-decoration:none">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="primary" hint-size="200px,46px">CONHEÇA O PROJETO →</x-import>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  
+  <section id="coberturas" data-screen-label="Coberturas" style="max-width:1240px;margin:0 auto;padding:{{ sectionPad }};scroll-margin-top:72px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:28px;margin-bottom:36px;border-bottom:var(--stroke) solid var(--fc-ink)">
+      <div style="display:grid;gap:12px">
+        <div style="justify-self:start"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="magenta" hint-size="auto,28px">01 · CRÍTICAS COM NOTA</x-import></div>
+        <h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1;transform:rotate(-2deg);transform-origin:left">Coberturas</h2>
+      </div>
+      <div role="tablist" aria-label="Filtrar reviews" style="display:flex;gap:6px;flex-wrap:wrap">
+        <sc-for list="{{ cats }}" as="c" hint-placeholder-count="6">
+          <button role="tab" aria-selected="{{ c.on }}" onClick="{{ c.pick }}" style="font-family:var(--font-comic);font-size:18px;letter-spacing:var(--ls-comic);padding:6px 16px;border-radius:999px;border:var(--stroke-thin) solid var(--fc-ink);background:{{ c.bg }};color:var(--fc-ink);cursor:pointer;transition:transform var(--dur-fast) var(--ease-out)" >{{ c.label }}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <sc-if value="{{ hasFeatured }}" hint-placeholder-val="{{ true }}">
+      <article onClick="{{ featured.open }}" style="display:grid;grid-template-columns:{{ featCols }};border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);overflow:hidden;cursor:pointer;margin-bottom:40px;background:var(--fc-paper);box-shadow:var(--shadow-pop-hot);transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)" style-hover="transform:translate(-2px,-2px);box-shadow:var(--shadow-pop-lg)">
+        <div style="position:relative;min-height:{{ featImgH }};background:var(--fc-magenta-tint);border-right:{{ featDivR }};border-bottom:{{ featDivB }}">
+          <img src="{{ featured.img }}" alt="{{ featured.title }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-yellow)" size="{{ 12 }}" fade="radial" style="position:absolute;left:-10%;bottom:-20%;width:50%;height:60%;opacity:.9;pointer-events:none" hint-size="50%,60%"></x-import>
+        </div>
+        <div style="position:relative;overflow:hidden;padding:clamp(24px,3vw,44px);display:grid;gap:16px;align-content:center;background:var(--fc-yellow)">
+          <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="magenta" hint-size="auto,26px">DESTAQUE</x-import>
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="ink" hint-size="auto,26px">{{ featured.cat }}</x-import>
+          </div>
+          <h3 style="margin:0;font-family:var(--font-comic);font-weight:400;font-size:clamp(34px,4vw,48px);letter-spacing:var(--ls-comic);line-height:.95">{{ featured.title }}</h3>
+          <p style="margin:0;font-size:17px;line-height:1.6;color:var(--fc-ink);text-wrap:pretty">{{ featured.resumo }}</p>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-top:14px;border-top:var(--stroke-thin) solid var(--fc-ink)">
+            <div style="display:flex;align-items:center;gap:10px">
+              <div aria-label="{{ featured.notaLabel }}" style="display:flex;gap:4px">
+                <sc-for list="{{ featured.stars }}" as="st" hint-placeholder-count="5">
+                  <span style="width:14px;height:14px;border-radius:50%;border:2px solid var(--fc-ink);background:{{ st.bg }}"></span>
+                </sc-for>
+              </div>
+              <span style="font-size:14px;font-weight:700">{{ featured.notaShort }}</span>
+            </div>
+            <span style="font-size:14px;color:var(--fc-ink)">{{ featured.local }} · {{ featured.data }}</span>
+          </div>
+          <div style="font-family:var(--font-comic);font-size:20px;letter-spacing:var(--ls-comic)">LER REVIEW →</div>
+        </div>
+      </article>
+    </sc-if>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:28px">
+      <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+        <article onClick="{{ r.open }}" style="display:flex;flex-direction:column;cursor:pointer;border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);overflow:hidden;background:var(--fc-paper);box-shadow:var(--shadow-pop);transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)" style-hover="transform:translate(-2px,-2px);box-shadow:var(--shadow-pop-lg)">
+          <div style="aspect-ratio:3 / 2;position:relative;overflow:hidden;background:var(--fc-magenta-tint);border-bottom:var(--stroke) solid var(--fc-ink)">
+            <img src="{{ r.img }}" alt="{{ r.title }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 9 }}" fade="radial" style="position:absolute;right:-18%;bottom:-30%;width:60%;height:75%;opacity:.9;pointer-events:none" hint-size="60%,75%"></x-import>
+            <div style="position:absolute;left:12px;top:12px"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="yellow" hint-size="auto,26px">{{ r.cat }}</x-import></div>
+          </div>
+          <div style="padding:18px 20px 20px;display:grid;gap:10px;flex:1;align-content:start">
+            <h3 style="margin:0;font-family:var(--font-comic);font-weight:400;font-size:28px;letter-spacing:var(--ls-comic);line-height:1">{{ r.title }}</h3>
+            <p style="margin:0;font-size:15px;line-height:1.55;color:var(--fc-ink-2);text-wrap:pretty">{{ r.resumo }}</p>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:12px;border-top:var(--stroke-thin) dashed var(--fc-ink)">
+              <div aria-label="{{ r.notaLabel }}" style="display:flex;gap:3px">
+                <sc-for list="{{ r.stars }}" as="st" hint-placeholder-count="5">
+                  <span style="width:12px;height:12px;border-radius:50%;border:2px solid var(--fc-ink);background:{{ st.bg }}"></span>
+                </sc-for>
+              </div>
+              <span style="font-size:13px;color:var(--fc-ink-2)">{{ r.data }}</span>
+            </div>
+          </div>
+        </article>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="ensaios" data-screen-label="Análises e notícias" style="max-width:1240px;margin:0 auto;padding:{{ sectionPadTop0 }};scroll-margin-top:76px">
+    <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:28px;margin-bottom:36px;border-bottom:var(--stroke) solid var(--fc-ink)">
+      <div style="display:grid;gap:12px"><div style="justify-self:start"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="ink" hint-size="auto,28px">02 · OPINIÃO & NOTÍCIAS</x-import></div><h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1;transform:rotate(-2deg);transform-origin:left;color:var(--fc-ink);text-wrap:balance">Pra ler com calma.</h2></div>
+    </div>
+    <div style="display:grid;grid-template-columns:{{ splitCols }};gap:32px;align-items:start">
+      <div style="display:grid;gap:24px">
+        <article style="position:relative;overflow:hidden;background:var(--fc-ink);color:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop-hot);display:grid;grid-template-columns:{{ essayCols }}">
+          <div style="position:relative;min-height:{{ essayImgH }};background:var(--fc-magenta);border-right:{{ essayDivR }};border-bottom:{{ essayDivB }}">
+            <img src="{{ essayImg }}" alt="Espetáculo ao ar livre" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:multiply;filter:grayscale(1) contrast(1.2)">
+            <div style="position:absolute;left:14px;top:14px"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="yellow" hint-size="auto,26px">ENSAIO</x-import></div>
+          </div>
+          <div style="position:relative;padding:clamp(22px,3vw,36px);display:grid;gap:16px;align-content:center">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 10 }}" fade="radial" style="position:absolute;right:-25%;top:-30%;width:70%;height:70%;opacity:.35;pointer-events:none" hint-size="70%,70%"></x-import>
+            <span style="position:relative;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fc-yellow)">Análise · 12 min de leitura</span>
+            <h3 style="position:relative;margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(28px,3vw,38px);line-height:1.05;color:var(--fc-yellow);transform:rotate(-2deg);transform-origin:left;text-wrap:balance">Por que o teatro de rua voltou a lotar as praças</h3>
+            <p style="position:relative;margin:0;font-size:16px;line-height:1.6;color:var(--fc-paper);text-wrap:pretty">Ingresso caro, cidade cheia e vontade de encontro. A gente conversou com grupos, público e produtores pra entender a volta da cena ao ar livre.</p>
+            <div style="position:relative;color:var(--fc-ink);max-width:340px"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.SpeechBubble" hint-size="100%,90px">A praça virou plateia — e a plateia virou elenco.</x-import></div>
+            <div style="position:relative;padding-top:4px"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="secondary"  hint-size="150px,46px">LER ENSAIO →</x-import></div>
+          </div>
+        </article>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px">
+          <sc-for list="{{ essays }}" as="es" hint-placeholder-count="2">
+            <a href="#ensaios" style="display:grid;gap:10px;padding:20px 22px;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);text-decoration:none;color:var(--fc-ink);transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)" style-hover="transform:translate(-2px,-2px);box-shadow:var(--shadow-pop-lg)">
+              <span style="font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--fc-magenta-deep)">{{ es.meta }}</span>
+              <span style="font-family:var(--font-comic);font-size:26px;letter-spacing:var(--ls-comic);line-height:1.05">{{ es.t }}</span>
+              <span style="font-family:var(--font-comic);font-size:18px;letter-spacing:var(--ls-comic)">LER →</span>
+            </a>
+          </sc-for>
+        </div>
+      </div>
+      <aside id="noticias" aria-label="Notícias do setor" style="background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);overflow:hidden;scroll-margin-top:96px">
+        <div style="position:relative;overflow:hidden;background:var(--fc-yellow);border-bottom:var(--stroke) solid var(--fc-ink);padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 8 }}" fade="radial" style="position:absolute;right:-10%;top:-60%;width:50%;height:220%;opacity:.5;pointer-events:none" hint-size="50%,220%"></x-import>
+          <span style="position:relative;font-family:var(--font-comic);font-size:26px;letter-spacing:var(--ls-comic);line-height:1">NOTÍCIAS</span>
+        </div>
+        <ol style="list-style:none;margin:0;padding:0">
+          <sc-for list="{{ news }}" as="nw" hint-placeholder-count="5">
+            <li style="border-bottom:var(--stroke-thin) dashed var(--fc-ink)">
+              <a href="#noticias" style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;padding:18px 22px;text-decoration:none;color:var(--fc-ink)" style-hover="background:var(--fc-magenta-tint)">
+                <span style="font-family:var(--font-comic);font-size:40px;line-height:.9;color:var(--fc-magenta);-webkit-text-stroke:1.5px var(--fc-ink)">{{ nw.n }}</span>
+                <span style="display:grid;gap:6px">
+                  <span style="font-size:16px;font-weight:700;line-height:1.35;text-wrap:pretty">{{ nw.t }}</span>
+                  <span style="font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fc-ink-2)">{{ nw.tag }} · {{ nw.d }}</span>
+                </span>
+              </a>
+            </li>
+          </sc-for>
+        </ol>
+        <div style="padding:16px 22px"><a href="#noticias" style="font-family:var(--font-comic);font-size:20px;letter-spacing:var(--ls-comic);text-decoration:none;color:var(--fc-ink)" style-hover="text-decoration:underline">VER TODAS AS NOTÍCIAS →</a></div>
+      </aside>
+    </div>
+  </section>
+
+  
+  <section id="agenda" data-screen-label="Agenda" style="position:relative;overflow:hidden;background:var(--fc-yellow);border-top:var(--stroke) solid var(--fc-ink);border-bottom:var(--stroke) solid var(--fc-ink);scroll-margin-top:72px">
+    <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 14 }}" fade="left" style="position:absolute;top:0;right:0;width:55%;height:70%;opacity:.2;pointer-events:none" hint-size="55%,70%"></x-import>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:{{ sectionPadFull }}">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:28px;margin-bottom:28px;border-bottom:var(--stroke) solid var(--fc-ink)">
+        <div style="display:grid;gap:12px">
+          <div style="justify-self:start"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="magenta" hint-size="auto,28px">03 · BORA SAIR DE CASA?</x-import></div>
+          <h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1;transform:rotate(-2deg);transform-origin:left">Agenda da região</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <select aria-label="Tipo de evento" value="{{ tipo }}" onChange="{{ setTipo }}" style="height:40px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;border:var(--stroke-thin) solid var(--fc-ink);border-radius:999px;background:var(--fc-paper);color:var(--fc-ink);cursor:pointer" style-focus="box-shadow:4px 4px 0 var(--fc-magenta);outline:none">
+            <sc-for list="{{ tipos }}" as="t" hint-placeholder-count="1">
+              <option value="{{ t }}">{{ t }}</option>
+            </sc-for>
+          </select>
+          <select aria-label="Cidade" value="{{ cidade }}" onChange="{{ setCidade }}" style="height:40px;padding:0 14px;font:inherit;font-size:14px;font-weight:600;border:var(--stroke-thin) solid var(--fc-ink);border-radius:999px;background:var(--fc-paper);color:var(--fc-ink);cursor:pointer" style-focus="box-shadow:4px 4px 0 var(--fc-yellow);outline:none">
+            <sc-for list="{{ cidades }}" as="c" hint-placeholder-count="1">
+              <option value="{{ c }}">{{ c }}</option>
+            </sc-for>
+          </select>
+          <button aria-pressed="{{ semanaOn }}" onClick="{{ toggleSemana }}" style="height:40px;padding:0 16px;border:var(--stroke-thin) solid var(--fc-ink);border-radius:999px;background:{{ semanaBg }};color:var(--fc-ink);cursor:pointer;font-family:var(--font-comic);font-size:18px;letter-spacing:var(--ls-comic)">ESTA SEMANA</button>
+          <button aria-pressed="{{ soGratis }}" onClick="{{ toggleGratis }}" style="height:40px;padding:0 16px;font-size:14px;font-weight:600;border:var(--stroke-thin) solid var(--fc-ink);border-radius:999px;background:{{ gratisBg }};color:var(--fc-ink);cursor:pointer;font-family:var(--font-comic);font-size:18px;letter-spacing:var(--ls-comic);font-weight:400">SÓ GRATUITOS</button>
+          <button aria-pressed="{{ soSalvos }}" onClick="{{ toggleSalvos }}" style="height:40px;padding:0 16px;font-size:14px;font-weight:600;border:var(--stroke-thin) solid var(--fc-ink);border-radius:999px;background:{{ salvosBg }};color:var(--fc-ink);cursor:pointer;font-family:var(--font-comic);font-size:18px;letter-spacing:var(--ls-comic);font-weight:400">{{ salvosLabel }}</button>
+        </div>
+      </div>
+
+      <sc-for list="{{ eventos }}" as="e" hint-placeholder-count="4">
+        <article style="display:grid;grid-template-columns:{{ rowCols }};grid-template-areas:{{ rowAreas }};column-gap:{{ rowGap }};row-gap:12px;align-items:center;padding:{{ rowPad }};margin-bottom:18px;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop);transition:transform var(--dur) var(--ease-out),box-shadow var(--dur) var(--ease-out)" style-hover="transform:translate(-2px,-2px);box-shadow:var(--shadow-pop-lg)">
+          <div style="grid-area:date;align-self:start;width:{{ dateW }};border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-yellow);text-align:center;overflow:hidden">
+            <div style="background:var(--fc-ink);color:var(--fc-yellow);font-family:var(--font-comic);font-size:15px;letter-spacing:var(--ls-label);padding:3px 0">{{ e.m }}</div>
+            <div style="font-family:var(--font-comic);font-size:{{ dateSize }};line-height:1.05;padding:4px 0 2px">{{ e.d }}</div>
+          </div>
+          <div style="grid-area:main;display:grid;gap:6px;min-width:0">
+            <div style="font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--fc-ink-2)">{{ e.dia }} · {{ e.hora }}</div>
+            <h3 style="margin:0;font-family:var(--font-comic);font-weight:400;font-size:{{ evTitle }};letter-spacing:var(--ls-comic);line-height:1.05;text-wrap:balance">{{ e.t }}</h3>
+            <div style="font-size:15px;color:var(--fc-ink-2)">{{ e.l }} · {{ e.cidade }}</div>
+          </div>
+          <div style="grid-area:meta;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="ink" hint-size="auto,26px">{{ e.tipo }}</x-import>
+            <span style="font-weight:800;font-size:16px">{{ e.preco }}</span>
+          </div>
+          <div style="grid-area:acao;justify-self:{{ acaoJustify }}">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="sm" variant="{{ e.btn }}" aria-pressed="{{ e.on }}" onClick="{{ e.toggle }}" hint-size="130px,36px">{{ e.cta }}</x-import>
+          </div>
+        </article>
+      </sc-for>
+      <sc-if value="{{ noEventos }}" hint-placeholder-val="{{ false }}">
+        <div style="padding:32px;display:grid;gap:14px;justify-items:start;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop)">
+          <p style="margin:0;font-size:17px">Nenhum evento com esses filtros por enquanto.</p>
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="sm" variant="ink" onClick="{{ clearFilters }}" hint-size="140px,36px">LIMPAR FILTROS</x-import>
+        </div>
+      </sc-if>
+    </div>
+  </section>
+
+  
+  <section id="sobre" data-screen-label="Sobre" style="position:relative;overflow:hidden;background:var(--fc-magenta);border-top:var(--stroke) solid var(--fc-ink);border-bottom:var(--stroke) solid var(--fc-ink);scroll-margin-top:76px">
+    <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-ink)" size="{{ 14 }}" fade="radial" style="position:absolute;left:-10%;top:-10%;width:60%;height:120%;opacity:.25;pointer-events:none" hint-size="60%,120%"></x-import>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:{{ sectionPadFull }};display:grid;grid-template-columns:{{ aboutCols }};gap:clamp(32px,5vw,72px);align-items:center">
+      <div style="position:relative;justify-self:center;width:{{ bustW }};aspect-ratio:1">
+        <div style="position:absolute;inset:0;border-radius:50%;background:var(--fc-yellow);border:5px solid var(--fc-ink);box-shadow:14px 14px 0 var(--fc-ink)"></div>
+        <img src="assets/simbolo.png" alt="Busto do Falando em Cultura" style="position:absolute;left:12%;bottom:4%;height:104%;width:auto;transform:rotate(-4deg)">
+        <div style="position:absolute;right:-6%;top:-4%;transform:rotate(6deg)">
+          <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.SpeechBubble" hint-size="160px,80px">Bora falar de cultura?</x-import>
+        </div>
+      </div>
+      <div style="display:grid;gap:20px;justify-items:start">
+        <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="yellow" hint-size="auto,28px">04 · SOBRE · MANIFESTO</x-import>
+        <h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(40px,5.4vw,68px);line-height:1;transform:rotate(-3deg);transform-origin:left;text-wrap:balance">Cultura é pra todo mundo.</h2>
+        <ol style="list-style:none;margin:0;padding:0;display:grid;gap:14px;max-width:560px">
+          <sc-for list="{{ manifesto }}" as="m" hint-placeholder-count="3">
+            <li style="display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;padding:14px 18px;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop)">
+              <span style="width:44px;height:44px;border-radius:50%;background:var(--fc-yellow);border:var(--stroke) solid var(--fc-ink);display:grid;place-items:center;font-family:var(--font-comic);font-size:22px">{{ m.n }}</span>
+              <span style="font-size:16px;font-weight:700;line-height:1.4">{{ m.t }}</span>
+            </li>
+          </sc-for>
+        </ol>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;padding-top:6px">
+          <a href="#sobre" style="text-decoration:none"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="ink"  hint-size="170px,46px">LER O MANIFESTO</x-import></a>
+          <a href="#sobre" style="text-decoration:none"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="secondary"  hint-size="180px,46px">CONHEÇA A EQUIPE</x-import></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" data-screen-label="FAQ" style="max-width:1240px;margin:0 auto;padding:{{ sectionPad }};scroll-margin-top:76px">
+    <div style="display:grid;grid-template-columns:{{ faqCols }};gap:clamp(28px,5vw,64px);align-items:start">
+      <div style="display:grid;gap:18px;justify-items:start">
+        <div style="justify-self:start"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="ink" hint-size="auto,28px">05 · DÚVIDAS</x-import></div>
+        <h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1;transform:rotate(-2deg);transform-origin:left;color:var(--fc-ink);text-wrap:balance">Perguntas que a gente sempre ouve.</h2>
+        <p style="margin:0;font-size:16px;line-height:1.55;max-width:360px">Não achou a sua? Manda pra gente que a resposta chega rapidinho.</p>
+        <a href="#contato" style="text-decoration:none"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="primary"  hint-size="150px,46px">FALE CONOSCO</x-import></a>
+      </div>
+      <div style="display:grid;gap:14px">
+        <sc-for list="{{ faqs }}" as="q" hint-placeholder-count="5">
+          <div style="background:{{ q.bg }};border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:{{ q.shadow }};transition:box-shadow var(--dur) var(--ease-out)">
+            <button aria-expanded="{{ q.open }}" onClick="{{ q.toggle }}" style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;background:none;border:0;cursor:pointer;text-align:left;font:inherit;color:var(--fc-ink)">
+              <span style="font-size:17px;font-weight:700;line-height:1.35">{{ q.q }}</span>
+              <span aria-hidden="true" style="flex:none;width:36px;height:36px;border-radius:50%;background:var(--fc-paper);border:var(--stroke-thin) solid var(--fc-ink);display:grid;place-items:center;font-family:var(--font-comic);font-size:22px;line-height:1">{{ q.icon }}</span>
+            </button>
+            <sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin:0;padding:0 22px 20px;font-size:16px;line-height:1.6;max-width:640px">{{ q.a }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section id="contato" data-screen-label="Contato" style="position:relative;overflow:hidden;background:var(--fc-yellow);border-top:var(--stroke) solid var(--fc-ink);scroll-margin-top:76px">
+    <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 12 }}" fade="left" style="position:absolute;top:0;bottom:0;right:0;width:50%;opacity:.4;pointer-events:none" hint-size="50%,100%"></x-import>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:{{ sectionPadFull }}">
+      <div style="display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;padding-bottom:28px;margin-bottom:36px;border-bottom:var(--stroke) solid var(--fc-ink)">
+      <div style="display:grid;gap:12px"><div style="justify-self:start"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="magenta" hint-size="auto,28px">06 · FALE CONOSCO</x-import></div><h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(36px,5vw,52px);line-height:1;transform:rotate(-2deg);transform-origin:left;color:var(--fc-ink);text-wrap:balance">Bora conversar?</h2></div>
+    </div>
+      <div style="display:grid;grid-template-columns:{{ contactCols }};gap:28px;align-items:start">
+        <div role="radiogroup" aria-label="Assunto" style="display:grid;gap:14px">
+          <sc-for list="{{ ctabs }}" as="ct" hint-placeholder-count="3">
+            <button role="radio" aria-checked="{{ ct.on }}" onClick="{{ ct.pick }}" style="display:grid;gap:6px;text-align:left;padding:18px 20px;background:{{ ct.bg }};border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);cursor:pointer;font:inherit;color:var(--fc-ink);transition:transform var(--dur-fast) var(--ease-out),box-shadow var(--dur-fast) var(--ease-out)">
+              <span style="font-family:var(--font-comic);font-size:26px;letter-spacing:var(--ls-comic);line-height:1">{{ ct.t }}</span>
+              <span style="font-size:14px;line-height:1.45">{{ ct.d }}</span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop-lg);padding:clamp(22px,3vw,36px)">
+          <sc-if value="{{ formNotSent }}" hint-placeholder-val="{{ true }}">
+            <form onSubmit="{{ sendForm }}" noValidate="{{ true }}" style="display:grid;gap:16px">
+              <div style="font-family:var(--font-comic);font-size:28px;letter-spacing:var(--ls-comic);line-height:1">{{ formTitle }}</div>
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+                <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Seu nome *</span><input type="text" value="{{ fNome }}" onChange="{{ setNome }}" aria-invalid="{{ nomeErr }}" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0;border-color:{{ nomeBorder }}" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+                <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>E-mail *</span><input type="email" value="{{ fEmail }}" onChange="{{ setFEmail }}" aria-invalid="{{ femailErr }}" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0;border-color:{{ femailBorder }}" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+              </div>
+              <sc-if value="{{ tabDivulgue }}" hint-placeholder-val="{{ true }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+                  <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Nome do evento</span><input type="text" placeholder="Ex.: Auto da Compadecida" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+                  <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Data</span><input type="date" placeholder="" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+                  <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Cidade</span><input type="text" placeholder="Ex.: Porto Alegre" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+                  <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Linguagem</span><select style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0;cursor:pointer" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"><option>Teatro & Dança</option><option>Música & Shows</option><option>Festival</option><option>Artes Visuais</option><option>Cinema & Audiovisual</option><option>Drag & Diversidade</option></select></label>
+                </div>
+              </sc-if>
+              <sc-if value="{{ tabAnuncie }}" hint-placeholder-val="{{ false }}">
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px">
+                  <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Empresa ou marca</span><input type="text" placeholder="Ex.: Café do Teatro" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+                  <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Interesse</span><select style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0;cursor:pointer" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"><option>Receber o mídia kit</option><option>Patrocinar uma série</option><option>Post patrocinado</option><option>Apoio institucional</option></select></label>
+                </div>
+              </sc-if>
+              <sc-if value="{{ tabContato }}" hint-placeholder-val="{{ false }}">
+                <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Assunto</span><input type="text" placeholder="Sobre o que você quer falar?" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></label>
+              </sc-if>
+              <label style="display:grid;gap:6px;font-size:14px;font-weight:600"><span>Mensagem</span><textarea rows="4" placeholder="{{ msgPh }}" style="height:48px;padding:0 16px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke-thin) solid var(--fc-ink);border-radius:var(--radius-sm);background:var(--fc-paper);outline:none;width:100%;min-width:0;height:auto;padding:12px 16px;resize:vertical;line-height:1.5" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)"></textarea></label>
+              <sc-if value="{{ formErr }}" hint-placeholder-val="{{ false }}">
+                <div role="alert" style="font-weight:700;font-size:15px;color:var(--fc-red)">Ops, falta seu nome ou o e-mail tá esquisito.</div>
+              </sc-if>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+                <span style="font-size:13px;color:var(--fc-ink-2)">* Campos obrigatórios. A gente responde em até 2 dias úteis.</span>
+                <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="primary" type="submit" disabled="{{ formSending }}" hint-size="150px,46px">{{ formBtn }}</x-import>
+              </div>
+            </form>
+          </sc-if>
+          <sc-if value="{{ formSent }}" hint-placeholder-val="{{ false }}">
+            <div role="status" style="display:grid;gap:18px;justify-items:start;padding:12px 0">
+              <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.SpeechBubble" hint-size="100%,110px">Recebido! A gente responde em até 2 dias úteis.</x-import>
+              <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="sm" variant="ink" onClick="{{ resetForm }}" hint-size="200px,36px">ENVIAR OUTRA MENSAGEM</x-import>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="news" data-screen-label="Newsletter" style="background:var(--fc-ink);color:var(--fc-paper);position:relative;overflow:hidden;scroll-margin-top:72px">
+    <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 12 }}" fade="left" style="position:absolute;top:0;bottom:0;right:0;width:45%;opacity:.35;pointer-events:none" hint-size="45%,100%"></x-import>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:{{ sectionPadFull }};display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:40px;align-items:center">
+      <div style="display:grid;gap:16px">
+        <div style="justify-self:start"><x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Tag" tone="magenta" hint-size="auto,28px">07 · NEWSLETTER</x-import></div>
+        <h2 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(36px,5vw,56px);line-height:1;transform:rotate(-2deg);transform-origin:left;color:var(--fc-yellow)">A agenda cultural toda sexta.</h2>
+        <p style="margin:0;font-size:17px;line-height:1.55;max-width:440px;color:var(--fc-paper)">Reviews novas e os eventos da semana na região. Uma news por semana. Sem spam.</p>
+      </div>
+      <div style="display:grid;gap:12px">
+        <sc-if value="{{ notSubscribed }}" hint-placeholder-val="{{ true }}">
+          <label for="news-email" style="font-size:14px;font-weight:600">Seu e-mail</label>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+            <input id="news-email" type="email" autocomplete="email" placeholder="voce@email.com" value="{{ email }}" onChange="{{ setEmail }}" onKeyDown="{{ emailKey }}" aria-invalid="{{ emailError }}" style="flex:1 1 240px;min-width:0;height:50px;padding:0 20px;font:inherit;font-size:16px;color:var(--fc-ink);border:var(--stroke) solid {{ inputBorder }};border-radius:999px;background:var(--fc-paper);outline:none" style-focus="box-shadow:4px 4px 0 var(--fc-magenta)">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Button" dc-props="{{ flatBtn }}" size="md" variant="secondary" disabled="{{ sending }}" onClick="{{ subscribe }}" hint-size="140px,50px">{{ sendLabel }}</x-import>
+          </div>
+          <sc-if value="{{ emailError }}" hint-placeholder-val="{{ false }}">
+            <div role="alert" style="font-weight:700;font-size:15px;color:var(--fc-yellow)">Ops, isso não é um e-mail.</div>
+          </sc-if>
+        </sc-if>
+        <sc-if value="{{ subscribed }}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="color:var(--fc-ink)">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.SpeechBubble" hint-size="100%,110px">Valeu! Toda sexta a gente aparece aí.</x-import>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+  </section>
+
+  <footer style="position:relative;overflow:hidden;background:var(--fc-yellow);border-top:var(--stroke) solid var(--fc-ink)">
+    <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.Halftone" color="var(--fc-magenta)" size="{{ 12 }}" fade="radial" style="position:absolute;right:-10%;top:-30%;width:45%;height:90%;opacity:.45;pointer-events:none" hint-size="45%,90%"></x-import>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:56px clamp(20px,4vw,48px) 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:36px">
+      <div style="display:grid;gap:14px;align-content:start">
+        <img src="assets/simbolo.png" alt="Falando em Cultura" style="height:72px;width:auto;display:block">
+        <p style="margin:0;font-size:15px;line-height:1.55;max-width:260px;color:var(--fc-ink)">Cultura é pra todo mundo. Coberturas, críticas e agenda da região.</p>
+        <a href="https://www.instagram.com/falandoemcultura/" target="_blank" rel="noopener" style="font-size:15px;font-weight:600">@falandoemcultura</a>
+      </div>
+      <sc-for list="{{ footerCols }}" as="col" hint-placeholder-count="4">
+        <div style="display:grid;gap:10px;align-content:start">
+          <div style="font-family:var(--font-comic);font-size:16px;letter-spacing:var(--ls-label)">{{ col.upper }}</div>
+          <sc-for list="{{ col.links }}" as="l" hint-placeholder-count="4">
+            <a href="{{ l.href }}" style="font-size:14px;text-decoration:none;color:var(--fc-ink)" style-hover="text-decoration:underline">{{ l.label }}</a>
+          </sc-for>
+        </div>
+      </sc-for>
+    </div>
+    <div style="position:relative;max-width:1240px;margin:0 auto;padding:20px clamp(20px,4vw,48px) 32px;font-size:13px;color:var(--fc-ink);border-top:var(--stroke-thin) solid var(--fc-ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap">
+      <span>© 2026 Falando em Cultura</span>
+      <div style="display:flex;gap:20px;flex-wrap:wrap">
+        <a href="#" style="font-size:13px;color:var(--fc-ink)">Privacidade</a>
+        <a href="#" style="font-size:13px;color:var(--fc-ink)">Termos de uso</a>
+        <a href="#inicio" style="font-size:13px;color:var(--fc-ink)">Voltar ao topo ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <sc-if value="{{ hasOpen }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ close }}" style="position:fixed;inset:0;z-index:50;background:rgba(14,14,14,.82);display:flex;align-items:center;justify-content:center;padding:16px">
+      <div role="dialog" aria-modal="true" aria-label="{{ open.title }}" onClick="{{ stop }}" style="position:relative;max-width:680px;width:100%;max-height:90vh;overflow:auto;background:var(--fc-paper);border:var(--stroke) solid var(--fc-ink);border-radius:var(--radius-md);box-shadow:var(--shadow-pop-hot)">
+        <div style="position:relative;aspect-ratio:16 / 9;background:var(--fc-magenta-tint);border-bottom:var(--stroke) solid var(--fc-ink)">
+          <img src="{{ open.img }}" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+          <div style="position:absolute;top:14px;right:14px">
+            <x-import component-from-global-scope="FalandoEmCulturaDesignSystem_6f7dae.IconButton" dc-props="{{ flatBtn }}" label="Fechar" variant="paper" onClick="{{ close }}" hint-size="44px,44px"><span style="font-family:var(--font-comic);font-size:20px">✕</span></x-import>
+          </div>
+        </div>
+        <div style="padding:28px clamp(20px,4vw,36px) 34px;display:grid;gap:14px">
+          <span style="font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--fc-magenta-deep)">{{ open.cat }} · {{ open.notaShort }}</span>
+          <h3 style="margin:0;font-family:var(--font-brush);font-weight:400;font-size:clamp(32px,5vw,42px);line-height:1.05;transform:rotate(-2deg);transform-origin:left">{{ open.title }}</h3>
+          <div style="font-size:14px;color:var(--fc-ink-2)">{{ open.local }} · {{ open.data }}</div>
+          <p style="margin:0;font-size:17px;line-height:1.65;text-wrap:pretty">{{ open.corpo }}</p>
+        </div>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;intervalo&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;default&quot;:7,&quot;min&quot;:3,&quot;max&quot;:12,&quot;step&quot;:1,&quot;unit&quot;:&quot;s&quot;,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Banner&quot;}}">
+const cm=(f,w)=>'https://commons.wikimedia.org/wiki/Special:FilePath/'+encodeURIComponent(f.replace(/ /g,'_'))+'?width='+w;
+const REVIEWS=[
+{id:1,cat:'Teatro & Dança',img:'1 Tartuffe.jpg',title:'Auto da Compadecida',local:'Teatro Municipal',data:'12 out 2026',nota:5,resumo:'João Grilo e Chicó voltam ao palco com um elenco que entende o tempo da piada — e o do silêncio.',corpo:'Tem montagem que a gente assiste e tem montagem que a gente vive. Esta é das segundas. O cenário é simples — tecido, madeira, duas escadas — e é justamente por isso que a luz brilha. Se tem um porém, é o segundo ato, que corre demais. Mas quando a Compadecida entra, a sala inteira prende a respiração.'},
+{id:2,cat:'Música & Shows',img:'Ainecur by LaFamilia at Escenarios del Mundo (19th Ed) - Purple stage.jpg',title:'Festival Sons da Praça',local:'Praça Central',data:'05 out 2026',nota:4,resumo:'Três palcos, um pôr do sol e uma banda de frevo que roubou a noite de quem era headliner.',corpo:'A gente chegou cedo e saiu tarde. O som do palco principal falhou no começo, mas a banda de frevo transformou o atraso em festa. Pra próxima edição: mais sombra e mais água, por favor.'},
+{id:3,cat:'Artes Visuais',img:'Kadr ze spektaklu „Człowiek współczesny, czyli Ja”.JPG',title:'Cor & Concreto',local:'Museu de Arte da Cidade',data:'28 set 2026',nota:5,resumo:'Pop art brasileira dos anos 60 numa sala só. Saímos querendo pintar a casa de magenta.',corpo:'Curadoria afiada, textos curtos e obras que conversam entre si. A sala final, com serigrafias em sequência, vale a visita sozinha. Entrada gratuita às quartas.'},
+{id:4,cat:'Cinema',img:'Palco Teatro Regio Parma.jpg',title:'Mostra de Curtas Regionais',local:'Cine Arte',data:'20 set 2026',nota:4,resumo:'Doze curtas, quatro horas, nenhum bocejo. A seleção deste ano tá corajosa.',corpo:'Destaque pro documentário sobre as costureiras do bairro — dez minutos que valem um longa. A sessão de debate depois foi tão boa quanto os filmes.'},
+{id:5,cat:'Festivais',img:'A puerta cerrada de Jean-Paul Sartre Trikiñuela Teatro Universidad de Deusto.jpg',title:'Feira do Livro 2026',local:'Centro de Convenções',data:'14 set 2026',nota:3,resumo:'Ótimos autores convidados, mas a programação podia ter menos fila e mais conversa.',corpo:'As mesas com autores locais foram o ponto alto. Já a área de vendas ficou apertada e os preços, salgados. Fica a torcida por uma edição mais acessível.'},
+{id:6,cat:'Drag & Diversidade',img:'View of a performance on stage from the wings.jpg',title:'Baile das Divas',local:'Clube da Cidade Baixa',data:'02 set 2026',nota:5,resumo:'Cinco artistas, três trocas de figurino por cabeça e uma plateia que sabia todas as letras.',corpo:'Show drag bom mistura técnica e afeto, e esse elenco tem os dois. A apresentadora segura a noite com piadas afiadas e a dublagem final virou coro. Fica a dica: chegue cedo, que lota.'},
+];
+const EVENTOS=[
+{id:'a',d:'24',m:'OUT',dia:'sáb',hora:'20h',t:'Auto da Compadecida — última sessão',l:'Teatro do Centro',cidade:'Porto Alegre',tipo:'Teatro',preco:'R$ 40',semana:true},
+{id:'b',d:'26',m:'OUT',dia:'seg',hora:'19h',t:'Bate-papo: como se escreve uma crítica',l:'Biblioteca Pública',cidade:'Porto Alegre',tipo:'Encontro',preco:'Grátis',semana:true},
+{id:'c',d:'31',m:'OUT',dia:'sex',hora:'21h',t:'Jazz no Casarão',l:'Casarão das Artes',cidade:'Novo Hamburgo',tipo:'Música',preco:'R$ 30'},
+{id:'d',d:'01',m:'NOV',dia:'sáb',hora:'23h',t:'Baile das Divas — edição primavera',l:'Clube da Cidade Baixa',cidade:'Porto Alegre',tipo:'Drag',preco:'R$ 25'},
+{id:'e',d:'07',m:'NOV',dia:'sáb',hora:'10h',t:'Cor & Concreto — visita guiada',l:'Museu de Arte da Cidade',cidade:'Porto Alegre',tipo:'Exposição',preco:'Grátis'},
+{id:'f',d:'14',m:'NOV',dia:'sáb',hora:'19h',t:'Cinema na Praça: clássicos nacionais',l:'Praça Central',cidade:'Canoas',tipo:'Cinema',preco:'Grátis'},
+{id:'g',d:'22',m:'NOV',dia:'dom',hora:'11h',t:'Sarau na praça',l:'Praça do Coreto',cidade:'São Leopoldo',tipo:'Literatura',preco:'Grátis'},
+];
+const CATS=['Todos','Teatro & Dança','Música & Shows','Festivais','Artes Visuais','Cinema','Drag & Diversidade'];
+const CIDADES=['Todas as cidades',...Array.from(new Set(EVENTOS.map(e=>e.cidade)))];
+const COB=[
+{key:'Teatro & Dança',desc:'Peças, espetáculos de dança e performances.',bg:'var(--fc-magenta)',fg:'var(--fc-ink)',dot:'var(--fc-ink)'},
+{key:'Música & Shows',desc:'De show em teatro a festival na praça.',bg:'var(--fc-yellow)',fg:'var(--fc-ink)',dot:'var(--fc-magenta)'},
+{key:'Festivais',desc:'Cobertura diária — como o Porto Alegre em Cena.',bg:'var(--fc-ink)',fg:'var(--fc-paper)',dot:'var(--fc-magenta)'},
+{key:'Artes Visuais',label:'Artes Visuais & Exposições',desc:'Museus, galerias e arte na rua.',bg:'var(--fc-paper)',fg:'var(--fc-ink)',dot:'var(--fc-magenta)'},
+{key:'Cinema',label:'Cinema & Audiovisual',desc:'Estreias, mostras e cineclubes.',bg:'var(--fc-yellow)',fg:'var(--fc-ink)',dot:'var(--fc-ink)'},
+{key:'Drag & Diversidade',label:'Cultura Drag & Diversidade',desc:'Palcos, festas e artistas LGBTQIA+.',bg:'var(--fc-magenta)',fg:'var(--fc-ink)',dot:'var(--fc-yellow)'},
+];
+const ESSAYS=[{t:'O que a cena drag ensina sobre ocupar a cidade',meta:'Ensaio · 8 min'},{t:'Por que a gente dá estrelas (e quando não dá)',meta:'Análise · 5 min'}];
+const NEWS=[
+{t:'Edital municipal de fomento abre inscrições para grupos de teatro',tag:'Editais',d:'19 out'},
+{t:'Festival de cinema anuncia mostra competitiva de curtas gaúchos',tag:'Cinema',d:'17 out'},
+{t:'Prêmio de artes cênicas divulga os indicados da temporada',tag:'Premiações',d:'15 out'},
+{t:'Casa de espetáculos do Centro Histórico reabre após reforma',tag:'Espaços',d:'12 out'},
+{t:'Coletivo drag lança ciclo de festas com renda revertida',tag:'Diversidade',d:'09 out'},
+];
+const PEOPLE=[
+{n:'Coletivo Rua Viva',t:'Grupo de teatro',c:'Porto Alegre',d:'Teatro de rua e intervenções urbanas desde 2012.'},
+{n:'Casa Aberta',t:'Espaço cultural',c:'Cidade Baixa · Porto Alegre',d:'Palco pequeno, programação grande: shows, saraus e oficinas.'},
+{n:'Divas do Sul',t:'Coletivo drag',c:'Porto Alegre',d:'Festas, performances e formação para novas artistas.'},
+{n:'Filme Frio',t:'Produtora',c:'Novo Hamburgo',d:'Curtas e documentários sobre o interior gaúcho.'},
+{n:'Galeria Ponto',t:'Galeria',c:'Bom Fim · Porto Alegre',d:'Arte contemporânea de quem está começando.'},
+{n:'Tropicalha',t:'Banda',c:'Canoas',d:'Frevo, samba e guitarra elétrica no mesmo palco.'},
+];
+const MANIF=['A gente vai, vê e conta — sem pose e sem jargão.','Nota é opinião honesta, não propaganda.','Toda linguagem cabe aqui: do teatro de rua ao museu, do show ao palco drag.'];
+const FAQS=[
+{q:'Como divulgo meu evento na agenda?',a:'Preenche o formulário “Divulgue seu evento” aqui embaixo com data, local e linguagem. A agenda é atualizada toda semana e a divulgação é gratuita.'},
+{q:'Vocês cobram para fazer cobertura ou crítica?',a:'Não. Crítica não se compra. Parcerias e anúncios existem, mas são sempre sinalizados e nunca interferem na nota.'},
+{q:'Como funcionam as notas com estrelas?',a:'De 1 a 5 bolinhas. A nota resume a experiência como um todo — elenco, direção, produção e o quanto a gente saiu tocado.'},
+{q:'Posso usar os textos do site?',a:'Pode citar com crédito e link pro Falando em Cultura. Para reproduzir o texto inteiro, fala com a gente antes.'},
+{q:'Como recebo a agenda da semana?',a:'Assinando a newsletter. Toda sexta chega no seu e-mail a seleção da semana e as críticas novas.'},
+];
+const CTABS=[
+{k:'divulgue',t:'DIVULGUE SEU EVENTO',d:'Peça cobertura ou entre na agenda da região.',title:'Conta do seu evento',ph:'Sinopse, link de ingressos, contato da produção…'},
+{k:'anuncie',t:'ANUNCIE / PARCERIAS',d:'Mídia kit, patrocínio de séries e apoio institucional.',title:'Bora fazer junto',ph:'Conta um pouco da sua marca e do que você imagina…'},
+{k:'contato',t:'CONTATO',d:'Sugestões, correções, imprensa ou só um oi.',title:'Manda sua mensagem',ph:'Escreve aqui…'},
+];
+const TIPOS=['Todos os tipos',...Array.from(new Set(EVENTOS.map(e=>e.tipo)))];
+const N=4;
+const NAV=[
+{label:'Sobre',href:'#sobre'},
+{label:'Coberturas',href:'#coberturas'},
+{label:'Opinião',href:'#ensaios'},
+{label:'Notícias',href:'#noticias'},
+{label:'Agenda',href:'#agenda'},
+{label:'Dúvidas',href:'#faq'},
+{label:'Contato',href:'#contato'},
+];
+const HREF={'Teatro & Dança':'#coberturas','Música & Shows':'#coberturas','Festivais':'#coberturas','Artes Visuais & Exposições':'#coberturas','Cinema & Audiovisual':'#coberturas','Cultura Drag & Diversidade':'#coberturas','Críticas com nota':'#coberturas','Análises e ensaios':'#ensaios','Premiações & Notícias':'#noticias','Agenda — esta semana':'#agenda','Agenda por cidade':'#agenda','Manifesto':'#sobre','Equipe':'#sobre','Dúvidas (FAQ)':'#faq','Divulgue seu evento':'#contato','Anuncie / mídia kit':'#contato','Contato':'#contato','Newsletter':'#news'};
+const FOOT=[
+{label:'Coberturas',links:['Teatro & Dança','Música & Shows','Festivais','Artes Visuais & Exposições','Cinema & Audiovisual','Cultura Drag & Diversidade']},
+{label:'Opinião & Agenda',links:['Críticas com nota','Análises e ensaios','Notícias','Agenda — esta semana','Agenda por cidade']},
+{label:'Sobre',links:['Manifesto','Equipe','Dúvidas (FAQ)']},
+{label:'Contato',links:['Divulgue seu evento','Anuncie / mídia kit','Contato','Newsletter']},
+];
+class Component extends DCLogic {
+  state={w:window.innerWidth,cidade:'Todas as cidades',semana:false,faq:0,ctab:'divulgue',fNome:'',fEmail:'',formErr:false,formSending:false,formSent:false,dd:null,mExp:null,search:false,i:0,prevI:0,paused:false,menu:false,cat:'Todos',tipo:'Todos os tipos',gratis:false,soSalvos:false,saved:{},open:null,email:'',sending:false,subscribed:false,emailError:false};
+  componentDidMount(){
+    this.tick();
+    this.onR=()=>this.setState({w:window.innerWidth});
+    this.onK=e=>{if(e.key==='Escape')this.setState({open:null,menu:false,dd:null,search:false});};
+    window.addEventListener('resize',this.onR);window.addEventListener('keydown',this.onK);
+  }
+  componentDidUpdate(pp){if(pp.autoplay!==this.props.autoplay||pp.intervalo!==this.props.intervalo)this.tick();}
+  componentWillUnmount(){clearInterval(this.t);clearTimeout(this.st);clearTimeout(this.ft);window.removeEventListener('resize',this.onR);window.removeEventListener('keydown',this.onK);}
+  tick(){clearInterval(this.t);if(this.props.autoplay===false)return;this.t=setInterval(()=>{if(!this.state.paused&&!this.state.open)this.go((this.state.i+1)%N);},(this.props.intervalo??7)*1000);}
+  go(k){this.setState(s=>({prevI:s.i,i:k}));}
+  renderVals(){
+    const {w,i,cat,saved,open,tipo,gratis,soSalvos}=this.state;
+    const mob=w<720,tab=w<1000,navTab=w<1200;
+    const r0=REVIEWS[0],e0=EVENTOS[2];
+    const raw=[
+      {img:'assets/busto.jpeg',alt:'Busto clássico magenta com óculos amarelos',bg:'var(--fc-paper)',accent:'var(--fc-magenta)',tag:'FALANDO EM CULTURA',tagTone:'magenta',kicker:'REVIEWS · AGENDA · CULTURA',title:'Cultura contada por quem estava lá.',text:'A gente vai ao teatro, ao show, à exposição e ao cinema — e conta o que viu. E avisa o que vem por aí na região.',cta:'LER REVIEWS',href:'#reviews',cta2:'VER AGENDA',href2:'#agenda'},
+      {img:cm(r0.img,1400),alt:r0.title,bg:'var(--fc-magenta-tint)',accent:'var(--fc-ink)',tag:'NOTA 5/5',tagTone:'magenta',kicker:'REVIEW DA SEMANA · TEATRO',title:r0.title,text:r0.resumo,cta:'LER REVIEW',href:'#reviews',cta2:'MAIS REVIEWS',href2:'#reviews'},
+      {img:cm(REVIEWS[1].img,1400),alt:e0.t,bg:'var(--fc-yellow-tint)',accent:'var(--fc-magenta)',tag:e0.d+' '+e0.m+' · '+e0.hora.toUpperCase(),tagTone:'yellow',kicker:'NA AGENDA · MÚSICA',title:e0.t,text:e0.l+', '+e0.bairro+'. '+e0.preco+'. Bora junto?',cta:'VER NA AGENDA',href:'#agenda',cta2:'TODA A AGENDA',href2:'#agenda'},
+      {img:cm('Vista do palco para o interior do Teatro Santa Isabel na praça da Republica no Recife.jpg',1400),alt:'Plateia de teatro vista do palco',bg:'var(--fc-magenta-tint)',accent:'var(--fc-ink)',tag:'TODA SEXTA',tagTone:'magenta',kicker:'NEWSLETTER',title:'A agenda cultural no seu e-mail.',text:'Reviews novas e os melhores eventos da região, uma vez por semana.',cta:'QUERO RECEBER',href:'#news',cta2:'VER AGENDA',href2:'#agenda'},
+    ];
+    const slides=raw.map((s,k)=>({...s,hidden:k!==i,opacity:k===i?1:0,visibility:k===i?'visible':'hidden',shift:k===i?'none':'translateY(8px)'}));
+    const dots=raw.map((_,k)=>({label:'Ir para o slide '+(k+1),current:k===i,bg:k===i?'var(--fc-ink)':'var(--fc-paper)',go:()=>this.go(k)}));
+    const mk=r=>({...r,img:cm(r.img,mob?700:900),notaShort:'Nota '+r.nota+'/5',notaLabel:'Nota '+r.nota+' de 5',stars:[1,2,3,4,5].map(n=>({bg:n<=r.nota?'var(--fc-magenta)':'transparent'})),open:()=>this.setState({open:{...r,img:cm(r.img,1200),notaShort:'Nota '+r.nota+'/5'}})});
+    const filtered=REVIEWS.filter(r=>cat==='Todos'||r.cat===cat).map(mk);
+    const featured=filtered[0];
+    let evs=EVENTOS.filter(e=>(tipo==='Todos os tipos'||e.tipo===tipo)&&(this.state.cidade==='Todas as cidades'||e.cidade===this.state.cidade)&&(!this.state.semana||e.semana)&&(!gratis||e.preco==='Grátis')&&(!soSalvos||saved[e.id]));
+    const eventos=evs.map(e=>{const on=!!saved[e.id];return {...e,on,cta:on?'SALVO ✓':'QUERO IR',btn:on?'primary':'secondary',toggle:()=>this.setState(s=>({saved:{...s.saved,[e.id]:!s.saved[e.id]}}))};});
+    const nSaved=Object.values(saved).filter(Boolean).length;
+    const pad=mob?'56px 20px':'88px clamp(20px,4vw,48px)';
+    return {
+      wide:!navTab,narrowNav:navTab,menuOpen:this.state.menu,menuVisible:navTab&&this.state.menu,utilMargin:navTab?'auto':'0',
+      nav:NAV.map((n,k)=>{const hasSub=!!n.sub,open=this.state.dd===k,mOpen=this.state.mExp===k;return {label:n.label,upper:n.label.toUpperCase(),href:n.href,hasSub,noSub:!hasSub,open,mOpen,
+        line:open?'var(--fc-magenta)':'transparent',caret:open?'rotate(180deg)':'none',mCaret:mOpen?'rotate(180deg)':'none',left:k>4?'auto':'0',right:k>4?'0':'auto',
+        sub:(n.sub||[]).map(([label,note,href,act])=>({label,note,hasNote:!!note,href:href||n.href,click:()=>this.setState({dd:null,menu:false,...(act||{})})})),
+        enter:()=>this.setState({dd:hasSub?k:null}),
+        click:e=>{if(hasSub){e.preventDefault();this.setState(s=>({dd:s.dd===k?null:k}));}else this.setState({dd:null});},
+        mToggle:()=>this.setState(s=>({mExp:s.mExp===k?null:k}))};}),
+      closeAll:()=>this.setState({dd:null}),
+      flatBtn:{style:{boxShadow:'none',transform:'none'}},
+      footerCols:FOOT.map(c=>({upper:c.label.toUpperCase(),links:c.links.map(l=>({label:l,href:HREF[l]||'#'}))})),
+      menuIcon:this.state.menu?'✕':'≡',menuLabel:this.state.menu?'Fechar menu':'Abrir menu',menuBtnBg:this.state.menu?'var(--fc-yellow)':'var(--fc-paper)',
+      toggleMenu:()=>this.setState(s=>({menu:!s.menu})),closeMenu:()=>this.setState({menu:false}),
+      heroPad:mob?'40px 20px 40px':tab?'64px clamp(20px,4vw,48px) 56px':'80px clamp(20px,4vw,48px) 64px',
+      notMob:!mob,heroLead:mob?'17px':'19px',starSize:mob?'64px':'120px',starLeft:mob?'-8px':'-2%',starTop:mob?'-28px':'4%',
+      tag1Right:mob?'0':'8%',tag2Left:mob?'-4px':'2%',tag3Left:mob?'auto':'6%',tag3Top:mob?'auto':'84%',tag3Size:mob?'16px':'20px',
+      badgeRight:'-1%',badgeTop:'58%',star2Right:mob?'6px':'3%',star2Size:mob?'56px':'110px',
+      collageGap:mob?'8px':'clamp(12px,2vw,28px)',collageBottom:mob?'40px':'72px',photoStroke:mob?'3px':'5px',
+      aboutPad:mob?'48px 20px 64px':'72px clamp(20px,4vw,48px) 104px',aboutSize:mob?'40px':tab?'60px':'clamp(60px,6.4vw,88px)',
+      heroPhotos:REVIEWS.slice(0,4).map((r,k)=>{const m=mk(r);return {title:m.title,img:cm(r.img,mob?400:600),cat:r.cat.toUpperCase(),open:m.open,tone:['magenta','yellow','paper','magenta'][k],rot:['-6deg','3deg','-3deg','6deg'][k],dy:mob?['0','12px','4px','16px'][k]:['0','28px','8px','40px'][k]};}),
+      badgeRing:this.ring(),
+      heroCols:mob?'minmax(0,1fr)':'minmax(0,1.05fr) minmax(0,.95fr)',heroGap:mob?'28px':'clamp(32px,5vw,72px)',
+      textOrder:mob?2:1,imgOrder:mob?1:2,imgRatio:mob?'4 / 3':'5 / 4',h1Size:mob?'64px':tab?'104px':'clamp(104px,11vw,152px)',
+      slides,dots,ghostTitles:raw.map(s=>s.title),ghostTexts:raw.map(s=>s.text),counter:String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0'),
+      pause:()=>this.setState({paused:true}),resume:()=>this.setState({paused:false}),
+      prev:()=>this.go((i+N-1)%N),next:()=>this.go((i+1)%N),
+      sectionPad:pad,sectionPadFull:pad,
+      cats:CATS.map(c=>({label:c,on:c===cat,bg:c===cat?'var(--fc-magenta)':'var(--fc-paper)',shadow:c===cat?'3px 3px 0 var(--fc-ink)':'none',pick:()=>this.setState({cat:c})})),
+      hasFeatured:!!featured,featured:featured||{stars:[]},reviews:filtered.slice(1),
+      featCols:mob||tab?'minmax(0,1fr)':'minmax(0,1.25fr) minmax(0,1fr)',featImgH:mob?'240px':tab?'340px':'420px',
+      featDivR:mob||tab?'0':'var(--stroke) solid var(--fc-ink)',featDivB:mob||tab?'var(--stroke) solid var(--fc-ink)':'0',
+      tipos:TIPOS,tipo,setTipo:e=>this.setState({tipo:e.target.value}),
+      soGratis:gratis,gratisBg:gratis?'var(--fc-magenta)':'var(--fc-paper)',gratisSh:gratis?'3px 3px 0 var(--fc-ink)':'none',toggleGratis:()=>this.setState(s=>({gratis:!s.gratis})),
+      soSalvos,salvosBg:soSalvos?'var(--fc-magenta)':'var(--fc-paper)',salvosSh:soSalvos?'3px 3px 0 var(--fc-ink)':'none',salvosLabel:'SALVOS ('+nSaved+')',toggleSalvos:()=>this.setState(s=>({soSalvos:!s.soSalvos})),
+      eventos,noEventos:!eventos.length,clearFilters:()=>this.setState({tipo:'Todos os tipos',gratis:false,soSalvos:false,cidade:'Todas as cidades',semana:false}),
+      cidades:CIDADES,cidade:this.state.cidade,setCidade:e=>this.setState({cidade:e.target.value}),
+      semanaOn:this.state.semana,semanaBg:this.state.semana?'var(--fc-magenta)':'var(--fc-paper)',semanaSh:this.state.semana?'3px 3px 0 var(--fc-ink)':'none',toggleSemana:()=>this.setState(s=>({semana:!s.semana})),
+      ticker:this.ticker(),
+      coberturas:COB.map((c,k)=>{const n=REVIEWS.filter(r=>r.cat===c.key).length;return {...c,label:c.label||c.key,num:String(k+1).padStart(2,'0'),count:n+(n===1?' review':' reviews'),pick:()=>{this.setState({cat:c.key});this.scrollTo('reviews');}};}),
+      sectionPadTop0:mob?'0 20px 56px':'0 clamp(20px,4vw,48px) 88px',
+      splitCols:tab?'minmax(0,1fr)':'minmax(0,1.55fr) minmax(0,1fr)',
+      essayCols:mob?'minmax(0,1fr)':'minmax(0,.9fr) minmax(0,1.1fr)',essayImgH:mob?'220px':'100%',essayDivR:mob?'0':'var(--stroke) solid var(--fc-ink)',essayDivB:mob?'var(--stroke) solid var(--fc-ink)':'0',
+      essayImg:cm('A puerta cerrada de Jean-Paul Sartre Trikiñuela Teatro Universidad de Deusto.jpg',900),
+      essays:ESSAYS,news:NEWS.map((x,k)=>({...x,n:k+1})),
+      festTop:'0',festH:mob?'360px':'480px',festItems:['CRÍTICA DE CADA ESPETÁCULO','ROTEIRO DO DIA','BASTIDORES E ENTREVISTAS'].map((t,k)=>({t,n:k+1})),
+      festImg1:cm('Palco Teatro Regio Parma.jpg',900),festImg2:cm('Vista do palco para o interior do Teatro Santa Isabel na praça da Republica no Recife.jpg',700),
+      people:PEOPLE.map((p,k)=>({...p,ini:p.n.split(' ').filter(w=>w.length>2).slice(0,2).map(w=>w[0]).join(''),bg:['var(--fc-magenta)','var(--fc-yellow)','var(--fc-ink)'][k%3],fg:k%3===2?'var(--fc-yellow)':'var(--fc-ink)',tone:['magenta','yellow','ink'][k%3]})),
+      partnerJustify:mob?'start':'flex-end',goAnuncie:()=>this.setState({ctab:'anuncie'}),
+      aboutCols:mob?'minmax(0,1fr)':'minmax(0,.85fr) minmax(0,1.15fr)',bustW:mob?'min(78vw,300px)':'min(100%,420px)',
+      manifesto:MANIF.map((t,k)=>({t,n:k+1})),
+      faqCols:tab?'minmax(0,1fr)':'minmax(0,.8fr) minmax(0,1.2fr)',
+      faqs:FAQS.map((q,k)=>{const open=this.state.faq===k;return {...q,open,icon:open?'−':'+',bg:open?'var(--fc-magenta-tint)':'var(--fc-paper)',shadow:open?'var(--shadow-pop)':'none',toggle:()=>this.setState(s=>({faq:s.faq===k?null:k}))};}),
+      contactCols:tab?'minmax(0,1fr)':'minmax(0,.75fr) minmax(0,1.25fr)',
+      ctabs:CTABS.map(c=>{const on=this.state.ctab===c.k;return {...c,on,bg:on?'var(--fc-magenta)':'var(--fc-paper)',shadow:on?'var(--shadow-pop)':'none',tr:on?'translate(-2px,-2px)':'none',pick:()=>this.setState({ctab:c.k,formErr:false})};}),
+      tabDivulgue:this.state.ctab==='divulgue',tabAnuncie:this.state.ctab==='anuncie',tabContato:this.state.ctab==='contato',
+      formTitle:(CTABS.find(c=>c.k===this.state.ctab)||CTABS[0]).title.toUpperCase(),msgPh:(CTABS.find(c=>c.k===this.state.ctab)||CTABS[0]).ph,
+      fNome:this.state.fNome,fEmail:this.state.fEmail,setNome:e=>this.setState({fNome:e.target.value,formErr:false}),setFEmail:e=>this.setState({fEmail:e.target.value,formErr:false}),
+      nomeErr:this.state.formErr&&!this.state.fNome.trim(),femailErr:this.state.formErr&&!/^\S+@\S+\.\S+$/.test(this.state.fEmail),
+      nomeBorder:this.state.formErr&&!this.state.fNome.trim()?'var(--fc-red)':'var(--fc-ink)',femailBorder:this.state.formErr&&!/^\S+@\S+\.\S+$/.test(this.state.fEmail)?'var(--fc-red)':'var(--fc-ink)',
+      formErr:this.state.formErr,formSending:this.state.formSending,formBtn:this.state.formSending?'ENVIANDO…':'ENVIAR',
+      formSent:this.state.formSent,formNotSent:!this.state.formSent,
+      sendForm:e=>{e.preventDefault();if(this.state.formSending)return;if(!this.state.fNome.trim()||!/^\S+@\S+\.\S+$/.test(this.state.fEmail))return this.setState({formErr:true});this.setState({formSending:true});this.ft=setTimeout(()=>this.setState({formSending:false,formSent:true}),900);},
+      resetForm:()=>this.setState({formSent:false,fNome:'',fEmail:''}),
+      rowCols:mob?'64px minmax(0,1fr)':tab?'80px minmax(0,1fr) auto':'88px minmax(0,1fr) 200px 150px',
+      rowAreas:mob?'"date main" "date meta" "acao acao"':tab?'"date main acao" "date meta acao"':'"date main meta acao"',
+      rowGap:mob?'16px':'28px',rowPad:mob?'18px':'20px 24px',dateW:mob?'64px':'80px',dateSize:mob?'30px':'38px',evTitle:mob?'24px':'28px',acaoJustify:mob?'start':'end',
+      hasOpen:!!open,open:open||{},close:()=>this.setState({open:null}),stop:ev=>ev.stopPropagation(),
+      email:this.state.email,setEmail:ev=>this.setState({email:ev.target.value,emailError:false}),
+      emailKey:ev=>{if(ev.key==='Enter')this.subscribe();},
+      subscribe:()=>this.subscribe(),
+      sending:this.state.sending,sendLabel:this.state.sending?'ENVIANDO…':'ASSINAR',
+      inputBorder:this.state.emailError?'var(--fc-red)':'var(--fc-ink)',
+      subscribed:this.state.subscribed,notSubscribed:!this.state.subscribed,emailError:this.state.emailError,
+    };
+  }
+  scrollTo(id){const el=document.getElementById(id);if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-80,behavior:'smooth'});}
+  ring(){
+    if(this._ring)return this._ring;const e=React.createElement;
+    this._ring=e('svg',{viewBox:'0 0 132 132',width:132,height:132,'aria-hidden':true,style:{position:'absolute',inset:0,animation:'fc-spin 14s linear infinite'},'data-marquee':''},
+      e('defs',null,e('path',{id:'fc-ring',d:'M66,66 m-48,0 a48,48 0 1,1 96,0 a48,48 0 1,1 -96,0'})),
+      e('text',{style:{fontFamily:'var(--font-comic)',fontSize:'14.5px',letterSpacing:'2px',fill:'var(--fc-ink)'}},e('textPath',{href:'#fc-ring'},'FALANDO EM CULTURA • @FALANDOEMCULTURA • ')));
+    return this._ring;
+  }
+  ticker(){
+    if(this._tk)return this._tk;const h=React.createElement;
+    const words=['TEATRO & DANÇA','MÚSICA & SHOWS','FESTIVAIS','ARTES VISUAIS','CINEMA','CULTURA DRAG','AGENDA DA SEMANA','CRÍTICAS COM NOTA'];
+    const row=k=>words.map((w,i)=>h('span',{key:k+i,style:{display:'inline-flex',alignItems:'center',gap:28,paddingRight:28}},w,h('span',{style:{color:'var(--fc-magenta)'}},'✦')));
+    this._tk=h('div',{'data-marquee':'',style:{display:'flex',width:'max-content',whiteSpace:'nowrap',fontFamily:'var(--font-comic)',fontSize:24,letterSpacing:'var(--ls-comic)',padding:'12px 0',animation:'fc-marquee 38s linear infinite'}},row('a'),row('b'));
+    return this._tk;
+  }
+  subscribe(){
+    if(this.state.sending)return;
+    if(!/^\S+@\S+\.\S+$/.test(this.state.email))return this.setState({emailError:true});
+    this.setState({sending:true});this.st=setTimeout(()=>this.setState({sending:false,subscribed:true}),900);
+  }
+}
+</script>
+</body>
+</html>

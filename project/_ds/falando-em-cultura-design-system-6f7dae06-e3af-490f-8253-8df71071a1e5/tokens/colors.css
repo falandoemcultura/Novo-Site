@@ -1,0 +1,14 @@
+:root{
+--fc-magenta:#EE1EE4;--fc-magenta-deep:#B40DAD;--fc-magenta-tint:#FBD2F8;
+--fc-yellow:#F7EC1B;--fc-yellow-deep:#D9C800;--fc-yellow-tint:#FDF9C4;
+--fc-red:#E5180F;--fc-red-deep:#B10F08;
+--fc-ink:#0E0E0E;--fc-ink-2:#3A3A3A;--fc-ink-3:#6B6B6B;
+--fc-paper:#FFFFFF;--fc-paper-2:#F6F4EE;--fc-line-soft:#D9D6CC;
+--surface-page:var(--fc-paper);--surface-alt:var(--fc-paper-2);--surface-card:var(--fc-paper);
+--surface-pop:var(--fc-yellow);--surface-hot:var(--fc-magenta);--surface-ink:var(--fc-ink);
+--text-body:var(--fc-ink);--text-muted:var(--fc-ink-2);--text-subtle:var(--fc-ink-3);
+--text-on-ink:var(--fc-paper);--text-on-pop:var(--fc-ink);--text-on-hot:var(--fc-ink);
+--border-strong:var(--fc-ink);--border-soft:var(--fc-line-soft);
+--accent-primary:var(--fc-magenta);--accent-secondary:var(--fc-yellow);--accent-alert:var(--fc-red);
+--halftone-dot:var(--fc-ink);
+}

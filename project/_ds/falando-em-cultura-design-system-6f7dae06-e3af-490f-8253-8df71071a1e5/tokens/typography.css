@@ -1,0 +1,17 @@
+:root{
+--font-brush:"Permanent Marker","Marker Felt",cursive;
+--font-comic:"Bangers","Impact",sans-serif;
+--font-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+--fs-12:12px;--fs-14:14px;--fs-16:16px;--fs-18:18px;--fs-20:20px;--fs-24:24px;--fs-32:32px;--fs-40:40px;--fs-56:56px;--fs-72:72px;--fs-96:96px;
+--lh-tight:0.95; /* @kind other */
+--lh-snug:1.15; /* @kind other */
+--lh-body:1.5; /* @kind other */
+
+--ls-comic:0.04em;--ls-label:0.08em;
+--fw-regular:400; /* @kind font */
+--fw-medium:500; /* @kind font */
+--fw-bold:700; /* @kind font */
+--fw-black:900; /* @kind font */
+
+--type-display-family:var(--font-brush);--type-headline-family:var(--font-comic);--type-body-family:var(--font-body);
+}

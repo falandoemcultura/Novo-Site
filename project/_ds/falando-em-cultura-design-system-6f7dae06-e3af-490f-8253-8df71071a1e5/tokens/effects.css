@@ -1,0 +1,16 @@
+:root{
+--shadow-pop-sm:3px 3px 0 var(--fc-ink);
+--shadow-pop:6px 6px 0 var(--fc-ink);
+--shadow-pop-lg:10px 10px 0 var(--fc-ink);
+--shadow-pop-hot:6px 6px 0 var(--fc-magenta);
+--halftone:radial-gradient(var(--halftone-dot) 28%,transparent 31%) 0 0/12px 12px;
+--halftone-fine:radial-gradient(var(--halftone-dot) 26%,transparent 30%) 0 0/7px 7px;
+--ease-pop:cubic-bezier(.34,1.56,.64,1); /* @kind other */
+
+--ease-out:cubic-bezier(.2,.7,.2,1); /* @kind other */
+
+--dur-fast:120ms; /* @kind other */
+--dur:200ms; /* @kind other */
+--dur-slow:360ms; /* @kind other */
+
+}
