@@ -189,6 +189,7 @@ a.partner:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); 
 .field :is(input, select, textarea):focus { border-color: var(--ink); }
 .field [aria-invalid='true'] { border-color: var(--red); }
 .form__error { font-size: 14px; font-weight: 600; color: var(--red); }
+.form__detail { display: block; margin-top: 6px; font-size: 12px; font-weight: 400; color: var(--ink-3); }
 .form__foot { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
 .form__foot span { font-size: 13px; color: var(--ink-3); }
 .form-sent { display: grid; gap: 10px; justify-items: start; }

@@ -38,7 +38,7 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
   const [err, setErr] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const [falha, setFalha] = useState(false);
+  const [falha, setFalha] = useState(''); // FormSubmit's reason, shown under the error
 
   const current = CONTACT_TABS.find((c) => c.k === tab) || CONTACT_TABS[0];
 
@@ -47,12 +47,12 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
     if (sending) return;
     if (!nome.trim() || !EMAIL_RE.test(email)) return setErr(true);
     setSending(true);
-    setFalha(false);
+    setFalha('');
     enviar(e.currentTarget, current.t)
       .then(() => setSent(true))
       .catch((er) => {
         console.error('Falha ao enviar o formulário', er);
-        setFalha(true);
+        setFalha(er.message || 'erro desconhecido');
       })
       .finally(() => setSending(false));
   };
@@ -65,7 +65,7 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
       <div className="contato">
         <div role="radiogroup" aria-label="Assunto" className="ctabs">
           {CONTACT_TABS.map((ct) => (
-            <button key={ct.k} type="button" role="radio" aria-checked={tab === ct.k} className="ctab" onClick={() => { setTab(ct.k); setErr(false); setFalha(false); }}>
+            <button key={ct.k} type="button" role="radio" aria-checked={tab === ct.k} className="ctab" onClick={() => { setTab(ct.k); setErr(false); setFalha(''); }}>
               <b>{ct.t}</b>
               <span>{ct.d}</span>
             </button>
@@ -129,8 +129,11 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
               )}
               {falha && (
                 <div role="alert" className="form__error">
-                  Não deu pra enviar agora. Tenta de novo em instantes ou escreve direto pra{' '}
-                  <a href={`mailto:${CONTATO_EMAIL}`}>{CONTATO_EMAIL}</a>.
+                  {/activat/i.test(falha)
+                    ? `O formulário ainda está esperando ativação: confira o e-mail ${CONTATO_EMAIL} (inclusive o spam).`
+                    : 'Não deu pra enviar agora. Tenta de novo em instantes ou escreve direto pra '}
+                  {!/activat/i.test(falha) && <a href={`mailto:${CONTATO_EMAIL}`}>{CONTATO_EMAIL}</a>}
+                  <small className="form__detail">Resposta do serviço de e-mail: {falha}</small>
                 </div>
               )}
               <div className="form__foot">
