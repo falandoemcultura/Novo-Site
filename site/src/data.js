@@ -109,9 +109,6 @@ export const CONTACT_TABS = [
   { k: 'contato', t: 'Contato', d: 'Sugestões, correções, imprensa ou só um oi.', title: 'Manda sua mensagem', ph: 'Escreve aqui…' },
 ];
 
-// Where the contact form messages are delivered.
-export const CONTATO_EMAIL = 'falecomnataniel@gmail.com';
-
 export const NAV = [
   { label: 'Notícias', href: '#/noticias' },
   { label: 'Coberturas', href: '#/coberturas' },

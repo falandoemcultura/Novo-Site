@@ -1,26 +1,18 @@
 import { useState } from 'react';
-import { CONTACT_TABS, CONTATO_EMAIL, EMAIL_RE, FAQS } from '../data.js';
+import { CONTACT_TABS, EMAIL_RE, FAQS, SOCIAL } from '../data.js';
 import { SectionHead } from './Cards.jsx';
 import { ArrowRight } from './icons.jsx';
 
-// Messages go by e-mail through FormSubmit (formsubmit.co), which needs no
-// server of our own. The first message sent to a new address makes FormSubmit
-// mail that address a confirmation link; nothing is delivered until it is clicked.
-// The sender's address must be in a field named "email": that is the one
-// FormSubmit puts in Reply-To (it ignores _replyto on AJAX posts).
-async function enviar(form, assunto) {
+// Messages go to /api/contato (site/api/contato.js), a Vercel function that
+// forwards them by e-mail through FormSubmit. The destination address lives
+// only there, so it does not show up in the site's public code.
+async function enviar(form) {
   const dados = Object.fromEntries(new FormData(form));
   if (dados._honey) return; // filled in only by spam bots
-  const resp = await fetch(`https://formsubmit.co/ajax/${CONTATO_EMAIL}`, {
+  const resp = await fetch('/api/contato', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({
-      ...dados,
-      _subject: `Site Falando em Cultura: ${assunto} (${dados.Nome})`,
-      _replyto: dados.email,
-      _template: 'table',
-      _captcha: 'false',
-    }),
+    body: JSON.stringify(dados),
   });
   const json = await resp.json().catch(() => ({}));
   if (!resp.ok || String(json.success) !== 'true') throw new Error(json.message || `HTTP ${resp.status}`);
@@ -50,7 +42,7 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
     if (!nome.trim() || !EMAIL_RE.test(email)) return setErr(true);
     setSending(true);
     setFalha('');
-    enviar(e.currentTarget, current.t)
+    enviar(e.currentTarget)
       .then(() => setSent(true))
       .catch((er) => {
         console.error('Falha ao enviar o formulário', er);
@@ -132,9 +124,10 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
               {falha && (
                 <div role="alert" className="form__error">
                   {/activat/i.test(falha)
-                    ? `O formulário ainda está esperando ativação: confira o e-mail ${CONTATO_EMAIL} (inclusive o spam).`
-                    : 'Não deu pra enviar agora. Tenta de novo em instantes ou escreve direto pra '}
-                  {!/activat/i.test(falha) && <a href={`mailto:${CONTATO_EMAIL}`}>{CONTATO_EMAIL}</a>}
+                    ? 'O formulário ainda está esperando ativação no e-mail da redação (confira também o spam).'
+                    : 'Não deu pra enviar agora. Tenta de novo em instantes ou chama a gente no '}
+                  {!/activat/i.test(falha) && <a href={SOCIAL.instagram} target="_blank" rel="noopener">Instagram</a>}
+                  {!/activat/i.test(falha) && '.'}
                   <small className="form__detail">Resposta do serviço de e-mail: {falha}</small>
                 </div>
               )}
