@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { BUCKET, supabase } from '../lib/supabase.js';
 import { useContent } from '../content.js';
-import { SECTIONS } from '../data.js';
+import { SECTIONS, secaoUrl } from '../data.js';
 
 const SECOES = Object.entries(SECTIONS).map(([value, s]) => ({ value, label: s.title }));
 const hoje = () => new Date().toISOString().slice(0, 10);
@@ -24,7 +24,7 @@ const TABELAS = {
     novo: () => ({ secao: 'noticias', titulo: '', slug: '', resumo: '', corpo: '', imagem_url: '', categoria: '', local: '', nota: '', autor: 'Redação Falando em Cultura', data: hoje(), publicado: true }),
     titulo: (r) => r.titulo,
     detalhe: (r) => `${SECTIONS[r.secao]?.title} · ${dataBR(r.data)}${r.publicado ? '' : ' · rascunho'}`,
-    link: (r) => `#/${r.secao}/${r.slug}`,
+    link: (r) => `#/${secaoUrl(r.secao)}/${r.slug}`,
     filtro: { campo: 'secao', opcoes: SECOES },
     campos: [
       { k: 'secao', label: 'Seção', type: 'select', options: SECOES, required: true },

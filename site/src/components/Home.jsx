@@ -29,7 +29,7 @@ export function Home() {
           <SectionHead sub="Críticas com nota de quem estava lá na plateia.">Últimas coberturas</SectionHead>
           {cobertura ? <FeatureRow item={cobertura} section="coberturas" /> : <p className="empty">Em breve.</p>}
         </div>
-        <div id="pra-ler-com-calma" className="duo__col duo__col--right">
+        <div id="fala-ai-producao" className="duo__col duo__col--right">
           <SectionHead sub="Análises sem nota, com contexto e tempo pra pensar.">Fala aí Produção</SectionHead>
           {ensaio ? <FeatureRow item={ensaio} section="pra-ler-com-calma" /> : <p className="empty">Em breve.</p>}
         </div>

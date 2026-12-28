@@ -1,3 +1,4 @@
+import { secaoUrl } from '../data.js';
 import { ArrowRight, StarIcon } from './icons.jsx';
 
 export function SectionHead({ as: H = 'h2', children, sub, more }) {
@@ -47,7 +48,7 @@ export function NewsCard({ item }) {
 
 // Image + text row used by Coberturas (with a score) and Fala aí Produção.
 export function FeatureRow({ item, section }) {
-  const href = `#/${section}/${item.id}`;
+  const href = `#/${secaoUrl(section)}/${item.id}`;
   return (
     <article className="frow">
       <a className="frow__media" href={href} aria-label={item.t} tabIndex={-1}>

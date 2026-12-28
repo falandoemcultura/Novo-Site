@@ -1,4 +1,4 @@
-import { PARCERIA_FORMATOS, SECTIONS } from '../data.js';
+import { PARCERIA_FORMATOS, SECTIONS, secaoUrl } from '../data.js';
 import { useContent } from '../content.js';
 import { EventRow, FeatureRow, Nota, NewsCard, SectionHead } from './Cards.jsx';
 import { ArrowRight, ExternalIcon } from './icons.jsx';
@@ -58,7 +58,7 @@ export function ArticlePage({ section, id }) {
   const { title } = SECTIONS[section];
   const item = posts[section].find((i) => i.id === id);
   const back = (
-    <a className="back" href={`#/${section}`}>
+    <a className="back" href={`#/${secaoUrl(section)}`}>
       ← Voltar para {title}
     </a>
   );

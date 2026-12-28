@@ -1,4 +1,4 @@
-import { NAV, SOCIAL } from '../data.js';
+import { NAV, SOCIAL, secaoUrl } from '../data.js';
 import { SearchIcon, SocialLinks } from './icons.jsx';
 
 export function Header({ page, menuOpen, setMenuOpen }) {
@@ -15,7 +15,7 @@ export function Header({ page, menuOpen, setMenuOpen }) {
         </div>
         <nav className="nav" aria-label="Principal">
           {NAV.map((n) => (
-            <a key={n.href} href={n.href} aria-current={`#/${page}` === n.href ? 'page' : undefined}>
+            <a key={n.href} href={n.href} aria-current={`#/${secaoUrl(page)}` === n.href ? 'page' : undefined}>
               {n.label}
             </a>
           ))}

@@ -48,6 +48,14 @@ export const SECTIONS = {
   'pra-ler-com-calma': { title: 'Fala aí Produção', items: ENSAIOS },
 };
 
+// A section's key is what the database stores; its address can differ.
+// Fala aí Produção keeps its old key "pra-ler-com-calma" so the texts already
+// saved in the database stay where they are.
+const SECTION_URL = { 'pra-ler-com-calma': 'fala-ai-producao' };
+const URL_SECTION = Object.fromEntries(Object.entries(SECTION_URL).map(([k, v]) => [v, k]));
+export const secaoUrl = (key) => SECTION_URL[key] || key;
+export const secaoDaUrl = (seg) => URL_SECTION[seg] || seg;
+
 export const EVENTOS = [
   { id: 'a1', d: '08', m: 'NOV', t: 'Sarau Cultural', cidade: 'Porto Alegre/RS', acao: 'Cobertura ao vivo nos stories' },
   { id: 'a2', d: '15', m: 'NOV', t: 'Feira do Livro', cidade: 'Porto Alegre/RS', acao: 'Bate-papo com autores e review no site' },
@@ -104,7 +112,7 @@ export const CONTACT_TABS = [
 export const NAV = [
   { label: 'Notícias', href: '#/noticias' },
   { label: 'Coberturas', href: '#/coberturas' },
-  { label: 'Fala aí Produção', href: '#/pra-ler-com-calma' },
+  { label: 'Fala aí Produção', href: '#/fala-ai-producao' },
   { label: 'Parceiros', href: '#/parceiros' },
   { label: 'Contato', href: '#/contato' },
 ];

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { SECTIONS } from '../data.js';
+import { SECTIONS, secaoDaUrl, secaoUrl } from '../data.js';
 import { useContent } from '../content.js';
 import { SectionHead } from './Cards.jsx';
 import { SearchIcon } from './icons.jsx';
@@ -13,13 +13,13 @@ const norm = (s) =>
 
 function lerHash() {
   const p = new URLSearchParams(window.location.hash.split('?')[1] || '');
-  return { q: p.get('q') || '', secao: p.get('secao') || '', cat: p.get('cat') || '' };
+  return { q: p.get('q') || '', secao: secaoDaUrl(p.get('secao') || ''), cat: p.get('cat') || '' };
 }
 
 function gravarHash({ q, secao, cat }) {
   const p = new URLSearchParams();
   if (q) p.set('q', q);
-  if (secao) p.set('secao', secao);
+  if (secao) p.set('secao', secaoUrl(secao));
   if (cat) p.set('cat', cat);
   const s = p.toString();
   history.replaceState(null, '', `#/busca${s ? `?${s}` : ''}`);
@@ -108,7 +108,7 @@ export function BuscaPage() {
         <ul className="busca__lista">
           {resultados.map((i) => (
             <li key={`${i.secao}/${i.id}`}>
-              <a className={i.img ? 'bres bres--img' : 'bres'} href={`#/${i.secao}/${i.id}`}>
+              <a className={i.img ? 'bres bres--img' : 'bres'} href={`#/${secaoUrl(i.secao)}/${i.id}`}>
                 {i.img && <img src={i.img} alt="" loading="lazy" />}
                 <span className="bres__texto">
                   <small className="bres__meta">

@@ -1,5 +1,5 @@
 import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
-import { SECTIONS } from './data.js';
+import { SECTIONS, secaoDaUrl, secaoUrl } from './data.js';
 import { Header } from './components/Header.jsx';
 import { Home } from './components/Home.jsx';
 import { AgendaPage, ArticlePage, CoberturasPage, EnsaiosPage, NoticiasPage, ParceirosPage, SobrePage } from './components/Pages.jsx';
@@ -24,6 +24,13 @@ const PAGES = {
 // anything else is the home page.
 function parseRoute(hash) {
   const m = hash.match(/^#\/([\w-]+)(?:\/([\w-]+))?/);
+  if (m && m[1] !== secaoUrl(m[1])) {
+    // Old address of a renamed section: move it to the new one.
+    hash = `#/${secaoUrl(m[1])}${hash.slice(m[1].length + 2)}`;
+    history.replaceState(null, '', hash);
+  } else if (m && m[1] !== secaoDaUrl(m[1])) {
+    m[1] = secaoDaUrl(m[1]);
+  }
   if (m && (PAGES[m[1]] || m[1] === 'contato' || m[1] === 'admin')) return { page: m[1], sub: m[2], hash };
   return { page: 'home', hash };
 }
