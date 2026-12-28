@@ -25,6 +25,12 @@ export function Footer() {
         <a href="#/parceiros">Parceiros</a>
         <a href="#/contato">Contato</a>
       </nav>
+      <p className="footer__credit">
+        Site desenvolvido pelo LabEx Ulbra ·{' '}
+        <a href="https://www.instagram.com/labex.ulbra/" target="_blank" rel="noopener">
+          @LabEx.ulbra
+        </a>
+      </p>
     </footer>
   );
 }
