@@ -1,14 +1,27 @@
-import { useEffect, useRef, useState } from 'react';
-import { CONTACT_TABS, EMAIL_RE, FAQS } from '../data.js';
+import { useState } from 'react';
+import { CONTACT_TABS, CONTATO_EMAIL, EMAIL_RE, FAQS } from '../data.js';
 import { SectionHead } from './Cards.jsx';
 import { ArrowRight } from './icons.jsx';
 
-function useFakeSend() {
-  const timer = useRef();
-  useEffect(() => () => clearTimeout(timer.current), []);
-  return (done) => {
-    timer.current = setTimeout(done, 900);
-  };
+// Messages go by e-mail through FormSubmit (formsubmit.co), which needs no
+// server of our own. The first message sent to a new address makes FormSubmit
+// mail that address a confirmation link; nothing is delivered until it is clicked.
+async function enviar(form, assunto) {
+  const dados = Object.fromEntries(new FormData(form));
+  if (dados._honey) return; // filled in only by spam bots
+  const resp = await fetch(`https://formsubmit.co/ajax/${CONTATO_EMAIL}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({
+      ...dados,
+      _subject: `Site Falando em Cultura: ${assunto} (${dados.Nome})`,
+      _replyto: dados['E-mail'],
+      _template: 'table',
+      _captcha: 'false',
+    }),
+  });
+  const json = await resp.json().catch(() => ({}));
+  if (!resp.ok || String(json.success) !== 'true') throw new Error(json.message || `HTTP ${resp.status}`);
 }
 
 const Field = ({ label, children }) => (
@@ -25,7 +38,7 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
   const [err, setErr] = useState(false);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
-  const fakeSend = useFakeSend();
+  const [falha, setFalha] = useState(false);
 
   const current = CONTACT_TABS.find((c) => c.k === tab) || CONTACT_TABS[0];
 
@@ -34,10 +47,14 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
     if (sending) return;
     if (!nome.trim() || !EMAIL_RE.test(email)) return setErr(true);
     setSending(true);
-    fakeSend(() => {
-      setSending(false);
-      setSent(true);
-    });
+    setFalha(false);
+    enviar(e.currentTarget, current.t)
+      .then(() => setSent(true))
+      .catch((er) => {
+        console.error('Falha ao enviar o formulário', er);
+        setFalha(true);
+      })
+      .finally(() => setSending(false));
   };
 
   return (
@@ -48,7 +65,7 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
       <div className="contato">
         <div role="radiogroup" aria-label="Assunto" className="ctabs">
           {CONTACT_TABS.map((ct) => (
-            <button key={ct.k} type="button" role="radio" aria-checked={tab === ct.k} className="ctab" onClick={() => { setTab(ct.k); setErr(false); }}>
+            <button key={ct.k} type="button" role="radio" aria-checked={tab === ct.k} className="ctab" onClick={() => { setTab(ct.k); setErr(false); setFalha(false); }}>
               <b>{ct.t}</b>
               <span>{ct.d}</span>
             </button>
@@ -59,22 +76,24 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
           {!sent ? (
             <form className="form" onSubmit={submit} noValidate>
               <h2 className="form__title">{current.title}</h2>
+              <input type="hidden" name="Assunto do formulário" value={current.t} />
+              <input type="text" name="_honey" className="sr-only" tabIndex={-1} autoComplete="off" aria-hidden="true" />
               <div className="form__row">
                 <Field label="Seu nome *">
-                  <input type="text" autoComplete="name" value={nome} aria-invalid={err && !nome.trim()} onChange={(e) => { setNome(e.target.value); setErr(false); }} />
+                  <input type="text" name="Nome" autoComplete="name" value={nome} aria-invalid={err && !nome.trim()} onChange={(e) => { setNome(e.target.value); setErr(false); }} />
                 </Field>
                 <Field label="E-mail *">
-                  <input type="email" autoComplete="email" value={email} aria-invalid={err && !EMAIL_RE.test(email)} onChange={(e) => { setEmail(e.target.value); setErr(false); }} />
+                  <input type="email" name="E-mail" autoComplete="email" value={email} aria-invalid={err && !EMAIL_RE.test(email)} onChange={(e) => { setEmail(e.target.value); setErr(false); }} />
                 </Field>
               </div>
 
               {tab === 'divulgue' && (
                 <div className="form__row">
-                  <Field label="Nome do evento"><input type="text" placeholder="Ex.: Sarau Cultural" /></Field>
-                  <Field label="Data"><input type="date" /></Field>
-                  <Field label="Cidade"><input type="text" placeholder="Ex.: Porto Alegre" /></Field>
+                  <Field label="Nome do evento"><input type="text" name="Evento" placeholder="Ex.: Sarau Cultural" /></Field>
+                  <Field label="Data"><input type="date" name="Data do evento" /></Field>
+                  <Field label="Cidade"><input type="text" name="Cidade" placeholder="Ex.: Porto Alegre" /></Field>
                   <Field label="Linguagem">
-                    <select>
+                    <select name="Linguagem">
                       <option>Teatro &amp; Dança</option>
                       <option>Música &amp; Shows</option>
                       <option>Festival</option>
@@ -87,9 +106,9 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
               )}
               {tab === 'anuncie' && (
                 <div className="form__row">
-                  <Field label="Empresa ou marca"><input type="text" placeholder="Ex.: Café do Teatro" /></Field>
+                  <Field label="Empresa ou marca"><input type="text" name="Empresa ou marca" placeholder="Ex.: Café do Teatro" /></Field>
                   <Field label="Interesse">
-                    <select>
+                    <select name="Interesse">
                       <option>Receber o mídia kit</option>
                       <option>Conteúdo patrocinado</option>
                       <option>Cobertura de evento</option>
@@ -99,14 +118,20 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
                 </div>
               )}
               {tab === 'contato' && (
-                <Field label="Assunto"><input type="text" placeholder="Sobre o que você quer falar?" /></Field>
+                <Field label="Assunto"><input type="text" name="Assunto" placeholder="Sobre o que você quer falar?" /></Field>
               )}
 
               <Field label="Mensagem">
-                <textarea rows={4} placeholder={current.ph} />
+                <textarea name="Mensagem" rows={4} placeholder={current.ph} />
               </Field>
               {err && (
                 <div role="alert" className="form__error">Ops, falta seu nome ou o e-mail tá esquisito.</div>
+              )}
+              {falha && (
+                <div role="alert" className="form__error">
+                  Não deu pra enviar agora. Tenta de novo em instantes ou escreve direto pra{' '}
+                  <a href={`mailto:${CONTATO_EMAIL}`}>{CONTATO_EMAIL}</a>.
+                </div>
               )}
               <div className="form__foot">
                 <span>* Campos obrigatórios. A gente responde em até 2 dias úteis.</span>
