@@ -6,6 +6,8 @@ import { ArrowRight } from './icons.jsx';
 // Messages go by e-mail through FormSubmit (formsubmit.co), which needs no
 // server of our own. The first message sent to a new address makes FormSubmit
 // mail that address a confirmation link; nothing is delivered until it is clicked.
+// The sender's address must be in a field named "email": that is the one
+// FormSubmit puts in Reply-To (it ignores _replyto on AJAX posts).
 async function enviar(form, assunto) {
   const dados = Object.fromEntries(new FormData(form));
   if (dados._honey) return; // filled in only by spam bots
@@ -15,7 +17,7 @@ async function enviar(form, assunto) {
     body: JSON.stringify({
       ...dados,
       _subject: `Site Falando em Cultura: ${assunto} (${dados.Nome})`,
-      _replyto: dados['E-mail'],
+      _replyto: dados.email,
       _template: 'table',
       _captcha: 'false',
     }),
@@ -83,7 +85,7 @@ export function ContatoPage({ initialTab = 'divulgue' }) {
                   <input type="text" name="Nome" autoComplete="name" value={nome} aria-invalid={err && !nome.trim()} onChange={(e) => { setNome(e.target.value); setErr(false); }} />
                 </Field>
                 <Field label="E-mail *">
-                  <input type="email" name="E-mail" autoComplete="email" value={email} aria-invalid={err && !EMAIL_RE.test(email)} onChange={(e) => { setEmail(e.target.value); setErr(false); }} />
+                  <input type="email" name="email" autoComplete="email" value={email} aria-invalid={err && !EMAIL_RE.test(email)} onChange={(e) => { setEmail(e.target.value); setErr(false); }} />
                 </Field>
               </div>
 
