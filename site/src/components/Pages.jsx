@@ -167,7 +167,6 @@ export function SobrePage() {
   return (
     <Page title="Sobre o projeto">
       <div className="sobre">
-        <img className="sobre__img" src="/assets/balao.webp" width="360" height="243" alt="" />
         <div className="sobre__text">
           <p className="sobre__quote">
             A gente acredita que <mark>cultura boa</mark> é cultura <em>comentada</em>.

@@ -144,8 +144,6 @@ a.band__item:hover b { text-decoration: underline; text-decoration-color: var(--
 .fcard h3 { margin: 14px 0 6px; font-size: 17px; }
 .fcard p { margin: 0; font-size: 15px; color: var(--ink-2); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
-.sobre { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
-.sobre__img { width: 100%; height: auto; }
 .sobre__text p { margin: 0 0 16px; font-size: 17px; color: var(--ink-2); max-width: 640px; }
 .sobre__text .sobre__quote { font-size: 28px; font-weight: 700; color: var(--ink); line-height: 1.25; letter-spacing: -.02em; }
 .sobre__quote mark { background: linear-gradient(transparent 60%, var(--yellow) 60%); color: inherit; }
@@ -229,8 +227,6 @@ a.partner:hover { box-shadow: var(--shadow-hover); transform: translateY(-2px); 
   .band > * { padding-left: 0; border-left: 0 !important; min-height: 0; }
   .band > * + * { border-top: 1.5px solid var(--line); padding-top: 16px; }
   .footer__links { flex-wrap: wrap; row-gap: 10px; }
-  .sobre { grid-template-columns: minmax(0, 1fr); }
-  .sobre__img { width: 200px; }
 }
 
 .empty { color: var(--ink-3); font-size: 15px; }
