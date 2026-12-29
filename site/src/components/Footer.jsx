@@ -7,7 +7,7 @@ export function Footer() {
       <div className="wrap band">
         <div className="band__brand">
           <h2 className="shead__title">Falando em Cultura</h2>
-          <p>Um projeto que fala de cultura em todas as suas formas.</p>
+          <p>Análise e Cobertura Cultural sob uma perspectiva <em>nada convencional.</em></p>
         </div>
         <a className="band__item" href={SOCIAL.spotify} target="_blank" rel="noopener">
           <MusicIcon />
